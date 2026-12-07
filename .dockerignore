@@ -6,6 +6,7 @@ models
 logs
 .env
 .git
+cloudflare-worker
 __pycache__
 *.pyc
 *.log

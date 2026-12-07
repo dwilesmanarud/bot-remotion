@@ -1,0 +1,14 @@
+name = "bot-remotion-telegram"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+[vars]
+GITHUB_REPO = "dwilesmanarud/bot-remotion"
+WORKFLOW_FILE = "render-on-github.yml"
+GITHUB_REF = "main"
+ALLOWED_CHAT_ID = "1181650807"
+
+# Set secrets via Cloudflare Dashboard or CLI:
+#   npx wrangler secret put TELEGRAM_BOT_TOKEN
+#   npx wrangler secret put GITHUB_TOKEN
+#   npx wrangler secret put WEBHOOK_SECRET
