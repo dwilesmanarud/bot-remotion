@@ -14,7 +14,7 @@ on:
   workflow_dispatch:
     inputs:
       profile:
-        description: "Profil render (cpu_preview paling cepat untuk tes)"
+        description: "Profil render (cpu_preview cepat untuk tes, cpu_hd untuk 1080p)"
         required: true
         default: "cpu_hd"
         type: choice
@@ -22,66 +22,57 @@ on:
           - cpu_preview
           - cpu_hd
           - final_2k
-      lens_dof:
-        description: "Aktifkan efek blur DOF lensa (lebih sinematik, tapi lebih lama di CPU)"
-        required: false
-        default: false
-        type: boolean
-      tts_engine:
-        description: "Mesin suara TTS (Rp0)"
+      jumlah_video:
+        description: "Jumlah video yang dirender berurutan (kosongkan topic_id & custom_topic jika > 1)"
         required: true
-        default: "piper"
+        default: "1"
         type: choice
         options:
-          - piper
-          - edge
+          - "1"
+          - "2"
+          - "3"
+          - "4"
+          - "5"
+      custom_topic:
+        description: "Opsional: ketik 1 topik bebas (otomatis ditulis Gemini, tanpa edit JSON)"
+        required: false
+        default: ""
+        type: string
       topic_id:
         description: "Opsional: render topic id tertentu (mis. t06-velcro-1941)"
         required: false
         default: ""
         type: string
-      custom_topic:
-        description: "Opsional: ketik ide topik bebas 1 kalimat (langsung ditulis Gemini, tanpa edit JSON!)"
-        required: false
-        default: ""
-        type: string
       language:
-        description: "Bahasa untuk custom_topic / auto-ide Gemini"
+        description: "Bahasa (id / en) untuk custom_topic & auto-ide Gemini"
         required: true
         default: "id"
         type: choice
         options:
           - id
           - en
-      force_llm:
-        description: "Paksa Gemini menulis ulang naskah meski topik punya prebuilt"
-        required: false
-        default: false
-        type: boolean
       range:
-        description: "Opsional: range frame untuk tes cepat (mis. 0-119 = 4 detik)"
+        description: "Opsional: range frame tes cepat (mis. 0-119 = 4 detik; kosong = video penuh)"
         required: false
         default: ""
         type: string
-      drain:
-        description: "Render beberapa topik pending sekaligus"
-        required: false
-        default: false
-        type: boolean
-      max_videos:
-        description: "Maksimal video saat drain aktif"
-        required: false
-        default: "1"
-        type: string
       dry_mark:
-        description: "Mode tes (jangan ubah status pending di data/topics.json)"
+        description: "Mode tes / dry_mark (jangan ubah status pending di data/topics.json)"
         required: false
         default: false
         type: boolean
-      upload_artifact:
-        description: "Simpan master MP4 + caption green-screen di GitHub Artifacts (7 hari)"
+      tts_engine:
+        description: "Mesin suara TTS gratis (piper = offline stabil)"
+        required: true
+        default: "piper"
+        type: choice
+        options:
+          - piper
+          - edge
+      lens_dof:
+        description: "Efek blur lensa DOF (lebih sinematik, tapi lebih lama di CPU)"
         required: false
-        default: true
+        default: false
         type: boolean
 
   schedule:
@@ -98,7 +89,7 @@ concurrency:
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 300
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -219,7 +210,8 @@ jobs:
           TOPIC_ID: ${{ inputs.topic_id }}
           FRAME_RANGE: ${{ inputs.range }}
           INPUT_LANG: ${{ inputs.language }}
-          MAX_VIDEOS: ${{ inputs.max_videos || '1' }}
+          JUMLAH_VIDEO: ${{ inputs.jumlah_video || '1' }}
+          FORCE_LLM: ${{ vars.FORCE_LLM || '0' }}
           DEFAULT_LANG: ${{ inputs.language || vars.DEFAULT_LANG || 'id' }}
           LLM_PROVIDER: ${{ vars.LLM_PROVIDER || 'auto' }}
           AUTO_TOPIC: ${{ vars.AUTO_TOPIC || '1' }}
@@ -244,14 +236,11 @@ jobs:
           if [ -n "$INPUT_LANG" ]; then
             ARGS+=(--lang "$INPUT_LANG")
           fi
-          if [ "${{ inputs.force_llm }}" = "true" ]; then
-            ARGS+=(--force-llm)
-          fi
           if [ -n "$FRAME_RANGE" ]; then
             ARGS+=(--range "$FRAME_RANGE")
           fi
-          if [ "${{ inputs.drain }}" = "true" ]; then
-            ARGS+=(--drain --max-videos "$MAX_VIDEOS")
+          if [ "${JUMLAH_VIDEO:-1}" -gt 1 ] 2>/dev/null; then
+            ARGS+=(--drain --max-videos "$JUMLAH_VIDEO")
           fi
           if [ "${{ inputs.dry_mark }}" = "true" ]; then
             ARGS+=(--dry-mark)
@@ -260,7 +249,7 @@ jobs:
           python pipeline/run_daily.py "${ARGS[@]}"
 
       - name: Upload video master & separate green-screen captions as Artifact
-        if: ${{ !cancelled() && (inputs.upload_artifact == true || github.event_name == 'schedule') }}
+        if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
         with:
           name: diorama-video-${{ github.run_number }}
