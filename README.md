@@ -37,6 +37,27 @@ Render 3D WebGL di CPU menggunakan **software rasterizer (`swangle`)**, jadi wak
 
 ---
 
+## Cara Tercepat & Rp0: Langsung di GitHub Actions *(Tanpa VPS & Tanpa Kartu Kredit)*
+
+Seluruh pipeline (Piper TTS → `faster-whisper` → mix audio → render Remotion 3D `swangle` → caption terpisah → kirim Telegram → update `data/topics.json`) dapat berjalan langsung di runner `ubuntu-latest` GitHub melalui [`.github/workflows/render-on-github.yml`](.github/workflows/render-on-github.yml):
+
+- **Repo Private:** ~2.000 menit/bulan gratis (`2 vCPU, 8 GB RAM`).
+- **Repo Public:** gratis tanpa batas menit (`4 vCPU, 16 GB RAM`) — token tetap aman & terenkripsi di **GitHub Secrets**.
+- File **master `.mp4` + `captions_green.mp4`** juga otomatis tersimpan 7 hari di **GitHub Actions Artifacts** (tautannya dikirim langsung ke Telegram Anda).
+
+### Langkah Aktivasi (3 Menit)
+1. Buka repo GitHub Anda → **Settings → Secrets and variables → Actions → New repository secret**, tambahkan:
+   - `TELEGRAM_BOT_TOKEN` — token bot dari `@BotFather`
+   - `TELEGRAM_CHAT_ID` — ID chat Anda (contoh `1181650807`)
+   - *(Opsional)* `GEMINI_API_KEY` jika ingin naskah otomatis AI (set variable `LLM_PROVIDER` = `gemini`).
+2. Pastikan **Settings → Actions → General → Workflow permissions** memilih **Read and write permissions** (agar status `done` otomatis tersimpan ke `data/topics.json`).
+3. Buka tab **Actions → Render Video 3D (GitHub Actions - Tanpa VPS) → Run workflow**:
+   - Untuk **tes cepat pertama**, pilih `profile: cpu_preview`, isi `range: 0-119` (4 detik), centang `dry_mark: true`, lalu klik **Run workflow**.
+   - Untuk **video penuh**, biarkan `range` kosong & `dry_mark` tidak dicentang.
+4. Jadwal otomatis berjalan setiap pagi pukul **`05:00 WIB`** (`cron: "0 22 * * *"`).
+
+---
+
 ## Cara Deploy ke VPS Linux x86_64 (Ubuntu / Debian)
 
 ### 1. Buat Bot Telegram (Gratis)

@@ -171,15 +171,23 @@ def main() -> int:
         )
         print(f"[send_telegram] Video sent: {to_send.name} ({to_send.stat().st_size / (1024 * 1024):.1f} MB)")
 
-        # Send upload-ready description + scp hint
+        # Send upload-ready description + download hint (GitHub Actions Artifact or VPS scp)
         desc_parts = [
             f"📝 <b>Judul & Deskripsi Siap Upload</b>\n<code>{html.escape(meta['title'])}</code>\n\n{html.escape(meta.get('description', ''))}",
-            f"\n📁 <b>Folder di VPS:</b> <code>{html.escape(str(run_dir))}</code>",
         ]
-        if vps_host:
+        gh_repo = os.environ.get("GITHUB_REPOSITORY", "").strip()
+        gh_run = os.environ.get("GITHUB_RUN_ID", "").strip()
+        if gh_repo and gh_run:
+            run_url = f"https://github.com/{gh_repo}/actions/runs/{gh_run}"
             desc_parts.append(
-                f"⬇️ <b>Ambil master:</b>\n<code>scp -r {html.escape(vps_host)}:\"{html.escape(str(run_dir))}\" ./</code>"
+                f'\n⬇️ <b>Master MP4 + Caption Green-Screen (7 hari):</b>\n<a href="{html.escape(run_url)}">Unduh dari GitHub Actions Artifacts</a>'
             )
+        else:
+            desc_parts.append(f"\n📁 <b>Folder di VPS:</b> <code>{html.escape(str(run_dir))}</code>")
+            if vps_host:
+                desc_parts.append(
+                    f"⬇️ <b>Ambil master:</b>\n<code>scp -r {html.escape(vps_host)}:\"{html.escape(str(run_dir))}\" ./</code>"
+                )
         post_json(token, "sendMessage", {"chat_id": chat_id, "text": "\n".join(desc_parts), "parse_mode": "HTML"})
 
         if srt_cap.exists():

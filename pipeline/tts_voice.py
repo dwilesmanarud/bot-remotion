@@ -78,29 +78,27 @@ def normalize_to_48k_wav(src: Path, dst: Path, tighten: bool = True) -> None:
 
 def run_piper(text: str, lang: str, raw_wav: Path, models_dir: Path) -> None:
     model_path = ensure_piper_model(lang, models_dir)
-    length_scale = os.environ.get("PIPER_LENGTH_SCALE", "0.95")
-    sentence_silence = os.environ.get("PIPER_SENTENCE_SILENCE", "0.14")
+    length_scale = str(os.environ.get("PIPER_LENGTH_SCALE", "0.95"))
+    sentence_silence = str(os.environ.get("PIPER_SENTENCE_SILENCE", "0.14"))
 
-    piper_bin = shutil.which("piper")
-    if piper_bin:
-        cmd = [
-            piper_bin,
-            "--model", str(model_path),
-            "--output_file", str(raw_wav),
-            "--length_scale", str(length_scale),
-            "--sentence_silence", str(sentence_silence),
-        ]
-    else:
-        cmd = [
-            sys.executable, "-m", "piper",
-            "--model", str(model_path),
-            "--output_file", str(raw_wav),
-            "--length_scale", str(length_scale),
-            "--sentence_silence", str(sentence_silence),
-        ]
-    proc = subprocess.run(cmd, input=text.encode("utf-8"), capture_output=True)
-    if proc.returncode != 0:
-        raise RuntimeError(f"Piper failed (exit {proc.returncode}): {proc.stderr.decode('utf-8', 'replace')}")
+    # Use `python -m piper` with universal -m / -f flags (avoids clash with Ubuntu's GNOME `piper` mouse app
+    # and handles flag style changes between piper-tts 1.2 underscore flags and 1.3+ hyphen flags).
+    base = [sys.executable, "-m", "piper", "-m", str(model_path), "-f", str(raw_wav)]
+    candidates = [
+        base + ["--length-scale", length_scale, "--sentence-silence", sentence_silence],
+        base + ["--length_scale", length_scale, "--sentence_silence", sentence_silence],
+        base,
+    ]
+    last_err = ""
+    for cmd in candidates:
+        proc = subprocess.run(cmd, input=text.encode("utf-8"), capture_output=True)
+        if proc.returncode == 0 and raw_wav.exists() and raw_wav.stat().st_size > 44:
+            return
+        last_err = proc.stderr.decode("utf-8", "replace").strip()
+        # Only retry alternate flag styles when CLI rejected an option name
+        if "unrecognized arguments" not in last_err and "no such option" not in last_err.lower() and "unknown option" not in last_err.lower():
+            break
+    raise RuntimeError(f"Piper failed: {last_err or 'empty wav output'}")
 
 
 def run_edge(text: str, lang: str, raw_mp3: Path, sub_json: Path) -> None:

@@ -60,12 +60,10 @@ on:
           - trigger
           - status
 
-  schedule:
-    # Default: setiap pagi pukul 05:00 WIB (22:00 UTC)
-    - cron: "0 22 * * *"
-    # Ingin cek antrean lebih sering (mis. setiap 6 jam: 05:00, 11:00, 17:00, 23:00 WIB)?
-    # Ganti baris di atas dengan:
-    # - cron: "0 4,10,16,22 * * *"
+  # Jadwal InstaBox dinonaktifkan secara default agar tidak bentrok dengan render-on-github.yml.
+  # Hapus tanda # di bawah jika suatu saat kembali menggunakan InstaBox.
+  # schedule:
+  #   - cron: "0 22 * * *"
 
 concurrency:
   group: instabox-remotion-trigger

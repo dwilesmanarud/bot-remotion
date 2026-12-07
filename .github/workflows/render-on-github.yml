@@ -1,0 +1,262 @@
+name: Render Video 3D (GitHub Actions - Tanpa VPS)
+
+# Render penuh Remotion + Three.js + Piper TTS + faster-whisper + caption terpisah
+# langsung di runner GitHub Actions (Rp0, tanpa VPS, tanpa kartu kredit).
+#
+# Tambahkan di GitHub Repo -> Settings -> Secrets and variables -> Actions -> Secrets:
+#   TELEGRAM_BOT_TOKEN  (wajib agar video terkirim ke Telegram)
+#   TELEGRAM_CHAT_ID    (wajib, contoh: 1181650807)
+# Opsional (hanya jika ingin naskah otomatis dari LLM gratis):
+#   GEMINI_API_KEY      (ubah variable LLM_PROVIDER=gemini)
+#   LLM_API_KEY         (untuk Groq/OpenRouter jika LLM_PROVIDER=openai_compat)
+
+on:
+  workflow_dispatch:
+    inputs:
+      profile:
+        description: "Profil render (cpu_preview paling cepat untuk tes)"
+        required: true
+        default: "cpu_hd"
+        type: choice
+        options:
+          - cpu_preview
+          - cpu_hd
+          - final_2k
+      lens_dof:
+        description: "Aktifkan efek blur DOF lensa (lebih sinematik, tapi lebih lama di CPU)"
+        required: false
+        default: false
+        type: boolean
+      tts_engine:
+        description: "Mesin suara TTS (Rp0)"
+        required: true
+        default: "piper"
+        type: choice
+        options:
+          - piper
+          - edge
+      topic_id:
+        description: "Opsional: render topic id tertentu (mis. t01-stetoskop-kertas)"
+        required: false
+        default: ""
+        type: string
+      range:
+        description: "Opsional: range frame untuk tes cepat (mis. 0-119 = 4 detik)"
+        required: false
+        default: ""
+        type: string
+      drain:
+        description: "Render beberapa topik pending sekaligus"
+        required: false
+        default: false
+        type: boolean
+      max_videos:
+        description: "Maksimal video saat drain aktif"
+        required: false
+        default: "1"
+        type: string
+      dry_mark:
+        description: "Mode tes (jangan ubah status pending di data/topics.json)"
+        required: false
+        default: false
+        type: boolean
+      upload_artifact:
+        description: "Simpan master MP4 + caption green-screen di GitHub Artifacts (7 hari)"
+        required: false
+        default: true
+        type: boolean
+
+  schedule:
+    # Otomatis setiap pagi pukul 05:00 WIB (22:00 UTC)
+    - cron: "0 22 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: remotion-github-render
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Setup Node.js 20 LTS
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+          cache-dependency-path: "requirements.txt"
+
+      - name: Install Linux libraries for headless Chromium, Swangle WebGL, Piper, and fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            ffmpeg \
+            espeak-ng \
+            libnss3 \
+            libnspr4 \
+            libdbus-1-3 \
+            libatk1.0-0 \
+            libatk-bridge2.0-0 \
+            libcups2 \
+            libdrm2 \
+            libxkbcommon0 \
+            libxcomposite1 \
+            libxdamage1 \
+            libxfixes3 \
+            libxrandr2 \
+            libgbm1 \
+            libasound2t64 \
+            libpango-1.0-0 \
+            libcairo2 \
+            libxshmfence1 \
+            libx11-xcb1 \
+            libgl1 \
+            libgl1-mesa-dri \
+            libegl1 \
+            fonts-dejavu-core \
+            fonts-liberation \
+            fonts-noto-core || \
+          sudo apt-get install -y --no-install-recommends \
+            ffmpeg espeak-ng libnss3 libnspr4 libdbus-1-3 libatk1.0-0 libatk-bridge2.0-0 \
+            libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 \
+            libgbm1 libasound2 libpango-1.0-0 libcairo2 libxshmfence1 libx11-xcb1 libgl1 \
+            libgl1-mesa-dri libegl1 fonts-dejavu-core fonts-liberation fonts-noto-core
+          sudo apt-get clean
+          sudo rm -rf /var/lib/apt/lists/*
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Install Node dependencies & verify pinned versions
+        run: |
+          npm ci --no-audit --no-fund
+          test ! -d node_modules/@react-three/postprocessing/node_modules/postprocessing
+          npm ls postprocessing three @react-three/postprocessing
+
+      - name: Cache Remotion Chromium Headless Shell
+        uses: actions/cache@v4
+        with:
+          path: node_modules/.remotion
+          key: remotion-browser-linux-${{ hashFiles('package-lock.json') }}
+
+      - name: Ensure Remotion browser binary
+        run: npx remotion browser ensure
+
+      - name: Cache Piper TTS & faster-whisper models
+        uses: actions/cache@v4
+        with:
+          path: |
+            models/piper
+            models/hf
+          key: voice-models-v1-id-en-base
+
+      - name: Ensure Indonesian Piper voice model
+        run: |
+          mkdir -p models/piper models/hf tmp out assets/music assets/sfx
+          if [ ! -f models/piper/id_ID-news_tts-medium.onnx ]; then
+            curl -fsSL "https://huggingface.co/rhasspy/piper-voices/resolve/main/id/id_ID/news_tts/medium/id_ID-news_tts-medium.onnx?download=true" \
+              -o models/piper/id_ID-news_tts-medium.onnx
+          fi
+          if [ ! -f models/piper/id_ID-news_tts-medium.onnx.json ]; then
+            curl -fsSL "https://huggingface.co/rhasspy/piper-voices/resolve/main/id/id_ID/news_tts/medium/id_ID-news_tts-medium.onnx.json?download=true" \
+              -o models/piper/id_ID-news_tts-medium.onnx.json
+          fi
+
+      - name: Run Remotion 3D Diorama Pipeline
+        env:
+          TZ: Asia/Jakarta
+          REMOTION_GL: swangle
+          REMOTION_TMP: ${{ github.workspace }}/tmp
+          PIPER_MODELS_DIR: ${{ github.workspace }}/models/piper
+          HF_HOME: ${{ github.workspace }}/models/hf
+          RENDER_PROFILE: ${{ inputs.profile || vars.RENDER_PROFILE || 'cpu_hd' }}
+          RENDER_LENS: ${{ inputs.lens_dof == true && '1' || vars.RENDER_LENS || '0' }}
+          RENDER_CONCURRENCY: "1"
+          RENDER_TIMEOUT_MS: "600000"
+          TTS_ENGINE: ${{ inputs.tts_engine || vars.TTS_ENGINE || 'piper' }}
+          TTS_FALLBACK_EDGE: "1"
+          WHISPER_MODEL: ${{ vars.WHISPER_MODEL || 'base' }}
+          WHISPER_THREADS: "2"
+          EXPORT_STILLS: "1"
+          EXPORT_GREEN_CAPTIONS: "1"
+          EXPORT_ALPHA: "0"
+          CAPTION_FONT: /usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf
+          LLM_PROVIDER: ${{ vars.LLM_PROVIDER || 'none' }}
+          LLM_FALLBACK: "1"
+          RECYCLE_TOPICS: ${{ vars.RECYCLE_TOPICS || '0' }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-2.5-flash' }}
+          LLM_BASE_URL: ${{ vars.LLM_BASE_URL || 'https://api.groq.com/openai/v1' }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_MODEL: ${{ vars.LLM_MODEL || 'llama-3.3-70b-versatile' }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_MAX_MB: "48"
+        run: |
+          ARGS=(--profile "$RENDER_PROFILE" --tts "$TTS_ENGINE")
+          if [ -n "${{ inputs.topic_id }}" ]; then
+            ARGS+=(--topic-id "${{ inputs.topic_id }}")
+          fi
+          if [ -n "${{ inputs.range }}" ]; then
+            ARGS+=(--range "${{ inputs.range }}")
+          fi
+          if [ "${{ inputs.drain }}" = "true" ]; then
+            ARGS+=(--drain --max-videos "${{ inputs.max_videos || '1' }}")
+          fi
+          if [ "${{ inputs.dry_mark }}" = "true" ]; then
+            ARGS+=(--dry-mark)
+          fi
+          echo "Running: python pipeline/run_daily.py ${ARGS[*]}"
+          python pipeline/run_daily.py "${ARGS[@]}"
+
+      - name: Upload video master & separate green-screen captions as Artifact
+        if: ${{ !cancelled() && (inputs.upload_artifact == true || github.event_name == 'schedule') }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: diorama-video-${{ github.run_number }}
+          retention-days: 7
+          if-no-files-found: ignore
+          path: |
+            out/run_*/*.mp4
+            out/run_*/captions/captions_green.mp4
+            out/run_*/captions/captions.srt
+            out/run_*/captions/captions.json
+            out/run_*/stills/contact_sheet.png
+            out/run_*/SCRIPT.md
+            out/run_*/sources.md
+            out/run_*/meta.json
+            out/run_*/qa_report.json
+            out/run_*/audio_report.json
+
+      - name: Commit updated data/topics.json status
+        if: ${{ success() && inputs.dry_mark != true }}
+        run: |
+          if ! git diff --quiet data/topics.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/topics.json
+            git commit -m "chore: mark rendered topic done [skip ci]"
+            git push
+          else
+            echo "data/topics.json unchanged."
+          fi
+
+      - name: Clean temporary files
+        if: always()
+        run: rm -rf tmp/* /tmp/remotion-webpack-bundle-* 2>/dev/null || true
