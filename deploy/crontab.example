@@ -1,0 +1,11 @@
+# Jalankan setiap pagi pukul 05:00 WIB (pastikan TZ VPS atau CRON_TZ diset ke Asia/Jakarta)
+# Edit path /opt/bot-remotion sesuai lokasi folder proyek di VPS Anda.
+CRON_TZ=Asia/Jakarta
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+# Jalankan sekali tiap pagi (one-shot container: 0 RAM terpakai saat idle)
+0 5 * * * cd /opt/bot-remotion && /usr/bin/flock -n /opt/bot-remotion/logs/host.lock docker compose run --rm remotion-bot >> /opt/bot-remotion/logs/cron.log 2>&1
+
+# Bersihkan log cron yang terlalu besar setiap Minggu pukul 03:00 WIB (simpan 2000 baris terakhir)
+0 3 * * 0 tail -n 2000 /opt/bot-remotion/logs/cron.log > /opt/bot-remotion/logs/cron.log.tmp && mv /opt/bot-remotion/logs/cron.log.tmp /opt/bot-remotion/logs/cron.log

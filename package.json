@@ -1,0 +1,45 @@
+{
+  "name": "bot-remotion-diorama",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Automated daily Remotion + three.js 3D diorama cartoon short generator for Linux CPU VPS with free local audio & Telegram delivery.",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "verify:deps": "npm ls postprocessing three @react-three/postprocessing",
+    "render:episode": "node pipeline/render_episode.mjs",
+    "stills": "node scripts/bridge-stills.mjs",
+    "frame-check": "node scripts/frame_check.mjs",
+    "fx-gate": "node scripts/fx_gate.mjs",
+    "draft": "node scripts/render_draft.mjs",
+    "final": "node scripts/render_final.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@react-three/fiber": "9.8.2",
+    "@react-three/postprocessing": "3.0.4",
+    "@remotion/bundler": "4.0.540",
+    "@remotion/cli": "4.0.540",
+    "@remotion/renderer": "4.0.540",
+    "@remotion/three": "4.0.540",
+    "n8ao": "1.10.3",
+    "postprocessing": "6.36.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.540",
+    "three": "0.170.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.3.0",
+    "@types/three": "^0.170.0",
+    "esbuild": "^0.24.0",
+    "typescript": "^5.7.2"
+  },
+  "overrides": {
+    "n8ao": "1.10.3",
+    "postprocessing": "6.36.6"
+  }
+}

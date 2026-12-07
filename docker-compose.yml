@@ -1,0 +1,28 @@
+services:
+  remotion-bot:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        PREFETCH_PIPER_ID: "1"
+        PREFETCH_PIPER_EN: "0"
+    image: bot-remotion-diorama:latest
+    container_name: bot-remotion-diorama
+    # Critical for Chromium headless rendering so /dev/shm does not crash Chrome tabs
+    shm_size: "2gb"
+    env_file:
+      - .env
+    environment:
+      TZ: ${TZ:-Asia/Jakarta}
+      REMOTION_GL: ${REMOTION_GL:-swangle}
+      REMOTION_TMP: /app/tmp
+      PIPER_MODELS_DIR: /app/models/piper
+      HF_HOME: /app/models/hf
+    volumes:
+      - ./data:/app/data
+      - ./out:/app/out
+      - ./assets:/app/assets
+      - ./models:/app/models
+      - ./logs:/app/logs
+    # One-shot execution recommended via host cron / systemd timer (0 idle RAM between morning runs!)
+    restart: "no"

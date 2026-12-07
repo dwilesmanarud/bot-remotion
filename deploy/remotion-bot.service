@@ -1,0 +1,13 @@
+[Unit]
+Description=Bot Remotion 3D Diorama Daily Video Generator
+Requires=docker.service
+After=docker.service network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/bot-remotion
+ExecStart=/usr/bin/docker compose run --rm remotion-bot
+TimeoutStartSec=4h
+StandardOutput=append:/opt/bot-remotion/logs/systemd.log
+StandardError=append:/opt/bot-remotion/logs/systemd.log
+Nice=10

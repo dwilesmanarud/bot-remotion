@@ -1,0 +1,113 @@
+name: InstaBox Remotion Video Generator
+
+# Jalur resmi (tanpa keepalive/bypass auto-pause):
+#   - Klik "Run workflow" (workflow_dispatch) KAPAN SAJA tanpa harus menunggu jam 05:00 WIB.
+#   - Atau jalan otomatis sesuai jadwal cron resmi (wake -> render jika ada topik pending -> auto-pause lagi).
+#
+# Tambahkan GitHub Repository Secrets:
+#   INSTABOX_API_KEY     = ibk_... (dari instabox.sh -> Profile -> API Keys)
+#   INSTABOX_MACHINE_ID  = m_...   (ID microVM Anda)
+# Opsional Repository Variable:
+#   INSTABOX_APP_DIR     = /data/bot-remotion
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Mode proses antrean"
+        required: true
+        default: "single"
+        type: choice
+        options:
+          - single
+          - drain
+      max_videos:
+        description: "Maksimal video saat mode=drain (disarankan 1-2 per sesi free tier)"
+        required: false
+        default: "2"
+        type: string
+      profile:
+        description: "Profil render (from_env = ikut .env di InstaBox)"
+        required: false
+        default: "from_env"
+        type: choice
+        options:
+          - from_env
+          - cpu_preview
+          - cpu_hd
+          - final_2k
+      topic_id:
+        description: "Opsional: render topic id tertentu (mis. t01-stetoskop-kertas)"
+        required: false
+        default: ""
+        type: string
+      range:
+        description: "Opsional: range frame untuk tes cepat (mis. 0-119 = 4 detik)"
+        required: false
+        default: ""
+        type: string
+      dry_mark:
+        description: "Jangan ubah status pending di topics.json (untuk tes)"
+        required: false
+        default: false
+        type: boolean
+      action:
+        description: "Aksi"
+        required: true
+        default: "trigger"
+        type: choice
+        options:
+          - trigger
+          - status
+
+  schedule:
+    # Default: setiap pagi pukul 05:00 WIB (22:00 UTC)
+    - cron: "0 22 * * *"
+    # Ingin cek antrean lebih sering (mis. setiap 6 jam: 05:00, 11:00, 17:00, 23:00 WIB)?
+    # Ganti baris di atas dengan:
+    # - cron: "0 4,10,16,22 * * *"
+
+concurrency:
+  group: instabox-remotion-trigger
+  cancel-in-progress: false
+
+jobs:
+  trigger-instabox:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Wake InstaBox and run workflow
+        env:
+          INSTABOX_API_KEY: ${{ secrets.INSTABOX_API_KEY }}
+          INSTABOX_MACHINE_ID: ${{ secrets.INSTABOX_MACHINE_ID }}
+          INSTABOX_APP_DIR: ${{ vars.INSTABOX_APP_DIR || '/data/bot-remotion' }}
+        run: |
+          if [ "${{ inputs.action }}" = "status" ]; then
+            python3 deploy/trigger_instabox.py --status
+            exit 0
+          fi
+
+          ARGS=()
+          if [ "${{ inputs.mode }}" = "drain" ]; then
+            ARGS+=(--drain)
+            if [ -n "${{ inputs.max_videos }}" ]; then
+              ARGS+=(--max-videos "${{ inputs.max_videos }}")
+            fi
+          fi
+          if [ -n "${{ inputs.profile }}" ] && [ "${{ inputs.profile }}" != "from_env" ]; then
+            ARGS+=(--profile "${{ inputs.profile }}")
+          fi
+          if [ -n "${{ inputs.topic_id }}" ]; then
+            ARGS+=(--topic-id "${{ inputs.topic_id }}")
+          fi
+          if [ -n "${{ inputs.range }}" ]; then
+            ARGS+=(--range "${{ inputs.range }}")
+          fi
+          if [ "${{ inputs.dry_mark }}" = "true" ]; then
+            ARGS+=(--dry-mark)
+          fi
+
+          python3 deploy/trigger_instabox.py "${ARGS[@]}"

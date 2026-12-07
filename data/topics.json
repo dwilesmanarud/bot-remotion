@@ -1,0 +1,676 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "t01-stetoskop-kertas",
+      "status": "pending",
+      "language": "id",
+      "topic": "Dokter tahun 1816 yang menggulung kertas karena canggung memeriksa pasien dan malah menemukan stetoskop",
+      "prebuilt": {
+        "slug": "stetoskop-kertas-gulung",
+        "title": "Gulungan Kertas yang Mengubah Dunia Medis",
+        "language": "id",
+        "fps": 30,
+        "mood": "curious",
+        "summary": "Pada 1816 di Paris, dokter René Laennec menggulung kertas menjadi tabung agar tidak menempelkan telinga langsung ke dada pasien—dan detak jantung justru terdengar lebih jelas.",
+        "tags": ["shorts", "sejarah", "animasi3d", "faktaunik", "sains", "stetoskop"],
+        "sources": [
+          {
+            "label": "Encyclopaedia Britannica — René Laennec & Stethoscope (1816)",
+            "url": "https://www.britannica.com/biography/Rene-Laennec"
+          }
+        ],
+        "cast": [
+          {
+            "id": "doctor",
+            "name": "Laennec",
+            "seed": 11,
+            "fabric": "quilt",
+            "scale": 0.96,
+            "outfit": {
+              "jacket": "#2c4b7c",
+              "pants": "#2e313d",
+              "boots": "#241726",
+              "belt": null,
+              "buttons": "#e6c35a",
+              "bowtie": "#b8383f",
+              "glasses": true,
+              "build": "adult"
+            }
+          },
+          {
+            "id": "patient",
+            "name": "Pasien",
+            "seed": 23,
+            "fabric": "plain",
+            "scale": 0.92,
+            "outfit": {
+              "jacket": "#b44a5c",
+              "pants": "#3c303a",
+              "boots": "#241726",
+              "belt": null,
+              "scarf": "#f3e9d2",
+              "build": "adult"
+            }
+          },
+          {
+            "id": "peer",
+            "name": "Rekan Dokter",
+            "seed": 37,
+            "fabric": "studs",
+            "scale": 1.0,
+            "outfit": {
+              "jacket": "#476a50",
+              "pants": "#333935",
+              "boots": "#241726",
+              "belt": null,
+              "moustache": "#5a3d28",
+              "monocle": true,
+              "build": "stout"
+            }
+          }
+        ],
+        "scenes": [
+          {
+            "beat": 1,
+            "label": "hook",
+            "narration": "Pada tahun delapan belas enam belas, seorang dokter di Paris tiba-tiba menggulung buku catatannya di tengah pemeriksaan pasien.",
+            "visualNote": "Dokter di klinik kayu menatap kertas gulung dengan gugup di dekat pasien.",
+            "set": "workshop",
+            "light": "golden",
+            "camera": "push_in",
+            "focusTarget": "doctor",
+            "dof": 12,
+            "sfx": "pop",
+            "heroProp": { "kind": "workbench", "x": 0.1, "z": -1.2, "yaw": 0.1, "scale": 0.85, "accentColor": "#b8383f" },
+            "actors": [
+              { "id": "doctor", "x": -0.85, "z": 0.35, "facing": 1, "expr": "nervous", "exprSeq": [{ "at": 0, "expr": "worried" }, { "at": 0.55, "expr": "awkward" }], "prop": "scroll", "speaking": true, "lean": 5 },
+              { "id": "patient", "x": 0.85, "z": 0.25, "facing": -1, "expr": "confused", "arm": "fold" }
+            ]
+          },
+          {
+            "beat": 2,
+            "label": "problem",
+            "narration": "Di masa itu, dokter memeriksa jantung dengan menempelkan telinga langsung ke dada pasien, tetapi kali ini ia merasa sangat canggung.",
+            "visualNote": "Dokter melirik ke samping penuh ragu sementara pasien duduk tenang menunggu.",
+            "set": "hall",
+            "light": "day",
+            "camera": "pan_right",
+            "focusTarget": "center",
+            "dof": 11,
+            "sfx": "whoosh",
+            "heroProp": { "kind": "lectern", "x": 1.65, "z": -1.4, "yaw": -0.35, "scale": 0.85 },
+            "actors": [
+              { "id": "doctor", "x": -1.05, "z": 0.4, "facing": 1, "expr": "sheepish", "arm": "shrug", "speaking": true, "lean": -6 },
+              { "id": "patient", "x": 0.65, "z": 0.25, "facing": -1, "mode": "sit", "expr": "deadpan", "arm": "chest" }
+            ]
+          },
+          {
+            "beat": 3,
+            "label": "memory",
+            "narration": "Rene Laennec lalu teringat anak-anak di jalanan Paris yang bermain mengirim suara goresan jarum lewat sebatang kayu panjang.",
+            "visualNote": "Di jalanan kota miniatur, cahaya sore hangat, dokter mendapat ide kilat.",
+            "set": "street",
+            "light": "golden",
+            "camera": "arc_right",
+            "focusTarget": "doctor",
+            "dof": 13,
+            "sfx": "chime",
+            "heroProp": { "kind": "signpost", "x": 1.35, "z": -1.1, "yaw": -0.25, "scale": 0.9, "accentColor": "#3d7a7c" },
+            "actors": [
+              { "id": "doctor", "x": -0.35, "z": 0.55, "enterFrom": [-2.2, 0.8], "enterEnd": 0.3, "facing": 1, "expr": "thinking", "exprSeq": [{ "at": 0, "expr": "thinking" }, { "at": 0.55, "expr": "idea" }], "arm": "up", "speaking": true }
+            ]
+          },
+          {
+            "beat": 4,
+            "label": "test",
+            "narration": "Ia menggulung dua puluh empat lembar kertas rapat-rapat menjadi tabung, menempelkan satu ujungnya, lalu mendengarkan dengan mata terbelalak.",
+            "visualNote": "Close-up makro dokter terkejut kagum memegang gulungan kertas.",
+            "set": "workshop",
+            "light": "golden",
+            "camera": "macro_close",
+            "focusTarget": "doctor",
+            "dof": 15,
+            "sfx": "ding",
+            "heroProp": { "kind": "blueprint_table", "x": 0.95, "z": -0.8, "yaw": -0.2, "scale": 0.8 },
+            "actors": [
+              { "id": "doctor", "x": -0.3, "z": 0.7, "facing": 1, "expr": "thinking", "exprSeq": [{ "at": 0, "expr": "determined" }, { "at": 0.6, "expr": "shock" }], "prop": "scroll", "speaking": true, "lean": 9 }
+            ]
+          },
+          {
+            "beat": 5,
+            "label": "twist",
+            "narration": "Anehnya, detak jantung terdengar jauh lebih keras dan jernih dibanding menempelkan telinga langsung tanpa perantara apa pun.",
+            "visualNote": "Rekan dokter masuk halaman dengan skeptis lalu berubah kagum.",
+            "set": "courtyard",
+            "light": "day",
+            "camera": "pull_back",
+            "focusTarget": "center",
+            "dof": 12,
+            "sfx": "footsteps",
+            "heroProp": { "kind": "board", "x": 0.0, "z": -1.0, "yaw": 0.1, "scale": 0.85, "accentColor": "#b8383f" },
+            "actors": [
+              { "id": "doctor", "x": -0.85, "z": 0.35, "facing": 1, "expr": "delighted", "prop": "stethoscope", "arm": "point", "speaking": true },
+              { "id": "peer", "x": 0.85, "z": 0.5, "enterFrom": [2.4, 0.7], "enterEnd": 0.32, "facing": -1, "expr": "skeptic", "exprSeq": [{ "at": 0, "expr": "skeptic" }, { "at": 0.65, "expr": "awe" }], "arm": "hips" }
+            ]
+          },
+          {
+            "beat": 6,
+            "label": "payoff",
+            "narration": "Setelah menyempurnakannya dengan tabung kayu berlubang, gulungan kertas canggung itu resmi lahir menjadi stetoskop yang dipakai dokter seluruh dunia.",
+            "visualNote": "Kamera naik memperlihatkan diorama aula hangat, dokter tersenyum bangga memegang stetoskop.",
+            "set": "hall",
+            "light": "sunset",
+            "camera": "rise_reveal",
+            "focusTarget": "doctor",
+            "dof": 13,
+            "sfx": "chime",
+            "heroProp": { "kind": "lectern", "x": -0.05, "z": -1.0, "yaw": 0.0, "scale": 0.88 },
+            "actors": [
+              { "id": "doctor", "x": -0.25, "z": 0.5, "facing": 1, "expr": "smug_content", "prop": "stethoscope", "speaking": true },
+              { "id": "peer", "x": 1.1, "z": 0.1, "facing": -1, "expr": "grin", "arm": "up" }
+            ]
+          }
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "t02-tutup-gorong-bulat",
+      "status": "pending",
+      "language": "id",
+      "topic": "Mengapa tutup gorong-gorong jalan hampir selalu berbentuk bulat dan bukan persegi",
+      "prebuilt": {
+        "slug": "kenapa-tutup-gorong-bulat",
+        "title": "Kenapa Tutup Gorong-Gorong Selalu Bulat",
+        "language": "id",
+        "fps": 30,
+        "mood": "playful",
+        "summary": "Alasan sederhana geometri di balik tutup got besi yang selalu berbentuk lingkaran: diameter konstan membuatnya mustahil jatuh ke lubangnya sendiri.",
+        "tags": ["shorts", "sains", "matematika", "animasi3d", "faktaunik", "desain"],
+        "sources": [
+          {
+            "label": "Constant-width curve geometry (Circle diameter vs square diagonal sqrt(2)*s)",
+            "note": "Basic Euclidean geometry: diagonal of a square exceeds its side length by factor sqrt(2) ≈ 1.414."
+          }
+        ],
+        "cast": [
+          {
+            "id": "worker",
+            "name": "Pekerja",
+            "seed": 5,
+            "fabric": "quilt",
+            "scale": 0.94,
+            "outfit": {
+              "jacket": "#c7682e",
+              "pants": "#354052",
+              "boots": "#241726",
+              "hat": "cap",
+              "cap": "#d9a734",
+              "belt": "#241726",
+              "build": "adult"
+            }
+          },
+          {
+            "id": "boss",
+            "name": "Inspektur",
+            "seed": 19,
+            "fabric": "studs",
+            "scale": 1.0,
+            "outfit": {
+              "jacket": "#2f548c",
+              "pants": "#2e313e",
+              "boots": "#241726",
+              "belt": null,
+              "glasses": true,
+              "moustache": "#4d3524",
+              "build": "stout"
+            }
+          }
+        ],
+        "scenes": [
+          {
+            "beat": 1,
+            "label": "hook",
+            "narration": "Pernah bertanya kenapa hampir semua tutup gorong-gorong berat di jalanan berbentuk bulat, padahal bentuk persegi lebih gampang dibuat?",
+            "set": "street",
+            "light": "day",
+            "camera": "push_in",
+            "focusTarget": "worker",
+            "dof": 12,
+            "sfx": "pop",
+            "heroProp": { "kind": "signpost", "x": 1.25, "z": -0.9, "yaw": -0.2, "scale": 0.88, "accentColor": "#c7682e" },
+            "actors": [
+              { "id": "worker", "x": -0.65, "z": 0.45, "facing": 1, "expr": "confused", "arm": "shrug", "speaking": true },
+              { "id": "boss", "x": 0.85, "z": 0.3, "facing": -1, "expr": "skeptic", "arm": "hips", "prop": "magnifier" }
+            ]
+          },
+          {
+            "beat": 2,
+            "label": "problem",
+            "narration": "Bayangkan jika tutup besi seberat lima puluh kilogram itu berbentuk persegi lalu pekerja menggesernya sedikit miring saat hujan.",
+            "set": "street",
+            "light": "sunset",
+            "camera": "pan_left",
+            "focusTarget": "worker",
+            "dof": 13,
+            "sfx": "thud",
+            "heroProp": { "kind": "crate", "x": 0.45, "z": -0.35, "yaw": 0.65, "scale": 0.85, "accentColor": "#b8383f" },
+            "actors": [
+              { "id": "worker", "x": -0.8, "z": 0.5, "facing": 1, "expr": "alarmed", "exprSeq": [{ "at": 0, "expr": "worried" }, { "at": 0.6, "expr": "shock" }], "lean": 12, "speaking": true },
+              { "id": "boss", "x": 0.95, "z": 0.35, "facing": -1, "expr": "fear", "arm": "up" }
+            ]
+          },
+          {
+            "beat": 3,
+            "label": "math",
+            "narration": "Garis diagonal lubang persegi lebih panjang empat puluh satu persen dari sisinya, jadi tutup persegi bisa lolos jatuh menimpa pekerja di bawah.",
+            "set": "workshop",
+            "light": "golden",
+            "camera": "macro_close",
+            "focusTarget": "boss",
+            "dof": 14,
+            "sfx": "whoosh",
+            "heroProp": { "kind": "blueprint_table", "x": 0.55, "z": -0.7, "yaw": -0.25, "scale": 0.86 },
+            "actors": [
+              { "id": "boss", "x": -0.45, "z": 0.6, "facing": 1, "expr": "determined", "prop": "calculator", "speaking": true, "arm": "point" }
+            ]
+          },
+          {
+            "beat": 4,
+            "label": "solution",
+            "narration": "Sebaliknya, lingkaran punya lebar yang sama persis dari segala arah, sehingga diputar semiring apa pun tutupnya tidak pernah bisa masuk ke lubang.",
+            "set": "courtyard",
+            "light": "golden",
+            "camera": "arc_left",
+            "focusTarget": "center",
+            "dof": 12,
+            "sfx": "chime",
+            "heroProp": { "kind": "board", "x": 0.05, "z": -0.95, "yaw": 0.08, "scale": 0.88, "accentColor": "#3d7a7c" },
+            "actors": [
+              { "id": "worker", "x": -0.8, "z": 0.45, "facing": 1, "expr": "aha", "arm": "up", "speaking": true },
+              { "id": "boss", "x": 0.8, "z": 0.35, "facing": -1, "expr": "smug", "arm": "fold" }
+            ]
+          },
+          {
+            "beat": 5,
+            "label": "payoff",
+            "narration": "Bonusnya, tutup bulat juga tinggal digelindingkan oleh satu orang tanpa perlu diangkat dua orang. Satu keputusan geometri menyelamatkan banyak kepala.",
+            "set": "bridge",
+            "light": "day",
+            "camera": "rise_reveal",
+            "focusTarget": "center",
+            "dof": 13,
+            "sfx": "ding",
+            "heroProp": { "kind": "barrel_stack", "x": 1.15, "z": -1.1, "yaw": 0.2, "scale": 0.85 },
+            "actors": [
+              { "id": "worker", "x": -0.5, "z": 0.45, "enterFrom": [-1.9, 0.7], "enterEnd": 0.35, "facing": 1, "expr": "joy", "arm": "up", "speaking": true },
+              { "id": "boss", "x": 0.75, "z": 0.25, "facing": -1, "expr": "grin", "arm": "hips" }
+            ]
+          }
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "t03-lem-gagal-post-it",
+      "status": "pending",
+      "language": "id",
+      "topic": "Lem gagal yang terlalu lemah di tahun 1968 hingga berubah menjadi catatan tempel paling terkenal di dunia",
+      "prebuilt": {
+        "slug": "lem-gagal-jadi-catatan-tempel",
+        "title": "Lem Gagal yang Malah Laku di Seluruh Dunia",
+        "language": "id",
+        "fps": 30,
+        "mood": "warm",
+        "summary": "Spencer Silver membuat lem yang terlalu lemah pada 1968. Enam tahun kemudian, rekannya Art Fry menemukan fungsi briliannya sebagai pembatas buku yang bisa dilepas.",
+        "tags": ["shorts", "sejarah", "inovasi", "animasi3d", "faktaunik"],
+        "sources": [
+          {
+            "label": "3M / Britannica — Spencer Silver & Art Fry (1968–1974)",
+            "url": "https://www.britannica.com/biography/Spencer-Silver"
+          }
+        ],
+        "cast": [
+          {
+            "id": "chemist",
+            "name": "Spencer",
+            "seed": 41,
+            "fabric": "plain",
+            "scale": 0.94,
+            "outfit": {
+              "jacket": "#e3e1da",
+              "pants": "#3d4452",
+              "boots": "#241726",
+              "belt": null,
+              "tie": "#b8383f",
+              "glasses": true,
+              "build": "adult"
+            }
+          },
+          {
+            "id": "singer",
+            "name": "Art Fry",
+            "seed": 53,
+            "fabric": "quilt",
+            "scale": 0.96,
+            "outfit": {
+              "jacket": "#3b6e5c",
+              "pants": "#35333b",
+              "boots": "#241726",
+              "belt": null,
+              "bowtie": "#d9a23b",
+              "build": "adult"
+            }
+          }
+        ],
+        "scenes": [
+          {
+            "beat": 1,
+            "label": "hook",
+            "narration": "Pada tahun sembilan belas enam puluh delapan, seorang ahli kimia mencoba menciptakan lem super kuat untuk pesawat, tetapi hasilnya gagal total.",
+            "set": "workshop",
+            "light": "day",
+            "camera": "push_in",
+            "focusTarget": "chemist",
+            "dof": 12,
+            "sfx": "pop",
+            "heroProp": { "kind": "workbench", "x": 0.55, "z": -0.9, "yaw": -0.15, "scale": 0.88, "accentColor": "#e3b74c" },
+            "actors": [
+              { "id": "chemist", "x": -0.5, "z": 0.5, "facing": 1, "expr": "dazed", "exprSeq": [{ "at": 0, "expr": "determined" }, { "at": 0.55, "expr": "puzzled" }], "prop": "card", "speaking": true }
+            ]
+          },
+          {
+            "beat": 2,
+            "label": "reject",
+            "narration": "Lem buatannya sangat lemah sampai kertas mudah terlepas lagi tanpa merobek permukaan, sehingga rekan kerjanya bingung harus dipakai untuk apa.",
+            "set": "hall",
+            "light": "day",
+            "camera": "pan_right",
+            "focusTarget": "center",
+            "dof": 11,
+            "sfx": "whoosh",
+            "heroProp": { "kind": "board", "x": 0.0, "z": -1.1, "yaw": 0.05, "scale": 0.9, "accentColor": "#e3b74c" },
+            "actors": [
+              { "id": "chemist", "x": -0.85, "z": 0.4, "facing": 1, "expr": "awkward", "arm": "shrug", "speaking": true },
+              { "id": "singer", "x": 0.85, "z": 0.35, "facing": -1, "expr": "unimpressed", "arm": "fold" }
+            ]
+          },
+          {
+            "beat": 3,
+            "label": "spark",
+            "narration": "Enam tahun kemudian, rekannya Art Fry kesal karena kertas pembatas buku lagunya terus jatuh saat latihan paduan suara, lalu teringat lem aneh itu.",
+            "set": "hall",
+            "light": "golden",
+            "camera": "macro_close",
+            "focusTarget": "singer",
+            "dof": 14,
+            "sfx": "chime",
+            "heroProp": { "kind": "lectern", "x": 0.75, "z": -0.55, "yaw": -0.3, "scale": 0.85 },
+            "actors": [
+              { "id": "singer", "x": -0.35, "z": 0.6, "facing": 1, "expr": "annoyed", "exprSeq": [{ "at": 0, "expr": "annoyed" }, { "at": 0.58, "expr": "idea" }], "prop": "letter", "speaking": true }
+            ]
+          },
+          {
+            "beat": 4,
+            "label": "payoff",
+            "narration": "Mereka mengoleskannya di ujung potongan kertas kuning sisa laboratorium, dan lahirlah catatan tempel yang kini ada di hampir setiap meja kerja.",
+            "set": "workshop",
+            "light": "golden",
+            "camera": "rise_reveal",
+            "focusTarget": "center",
+            "dof": 12,
+            "sfx": "ding",
+            "heroProp": { "kind": "board", "x": 0.0, "z": -0.9, "yaw": 0.0, "scale": 0.9, "accentColor": "#f2cb3d" },
+            "actors": [
+              { "id": "chemist", "x": -0.75, "z": 0.45, "facing": 1, "expr": "delighted", "prop": "card", "arm": "up", "speaking": true },
+              { "id": "singer", "x": 0.75, "z": 0.45, "facing": -1, "expr": "grin", "prop": "card" }
+            ]
+          }
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "t04-safety-glass-1903",
+      "status": "pending",
+      "language": "en",
+      "topic": "The dropped glass flask in 1903 that shattered into a spiderweb and inspired laminated car windshields",
+      "prebuilt": {
+        "slug": "dropped-flask-safety-glass",
+        "title": "The Dropped Flask That Saved Millions of Drivers",
+        "language": "en",
+        "fps": 30,
+        "mood": "curious",
+        "summary": "In 1903 French chemist Edouard Benedictus accidentally dropped a flask lined with dried cellulose nitrate—it cracked without scattering shards, leading to laminated safety glass.",
+        "tags": ["shorts", "history", "science", "animation", "invention"],
+        "sources": [
+          {
+            "label": "Encyclopaedia Britannica / Science History — Edouard Benedictus (1903)",
+            "note": "Laminated glass patented in 1909 after accidental lab flask drop in 1903."
+          }
+        ],
+        "cast": [
+          {
+            "id": "edouard",
+            "name": "Edouard",
+            "seed": 61,
+            "fabric": "quilt",
+            "scale": 0.96,
+            "outfit": {
+              "jacket": "#3d5a80",
+              "pants": "#2f333e",
+              "boots": "#241726",
+              "belt": null,
+              "moustache": "#523824",
+              "glasses": true,
+              "build": "adult"
+            }
+          },
+          {
+            "id": "assistant",
+            "name": "Assistant",
+            "seed": 73,
+            "fabric": "plain",
+            "scale": 0.92,
+            "outfit": {
+              "jacket": "#b5653d",
+              "pants": "#38343d",
+              "boots": "#241726",
+              "belt": null,
+              "bowtie": "#2f333e",
+              "build": "adult"
+            }
+          }
+        ],
+        "scenes": [
+          {
+            "beat": 1,
+            "label": "hook",
+            "narration": "In nineteen oh three, a French chemist slipped on a ladder and knocked a glass flask straight onto the stone floor.",
+            "set": "workshop",
+            "light": "golden",
+            "camera": "push_in",
+            "focusTarget": "edouard",
+            "dof": 12,
+            "sfx": "thud",
+            "heroProp": { "kind": "workbench", "x": 0.7, "z": -0.8, "yaw": -0.2, "scale": 0.85 },
+            "actors": [
+              { "id": "edouard", "x": -0.55, "z": 0.45, "facing": 1, "expr": "alarmed", "lean": 11, "arm": "up", "speaking": true }
+            ]
+          },
+          {
+            "beat": 2,
+            "label": "surprise",
+            "narration": "He braced for flying shards, yet the flask stayed in one piece, cracked into a neat spiderweb instead of exploding across the room.",
+            "set": "workshop",
+            "light": "day",
+            "camera": "macro_close",
+            "focusTarget": "edouard",
+            "dof": 14,
+            "sfx": "chime",
+            "heroProp": { "kind": "crate", "x": 0.55, "z": -0.4, "yaw": 0.15, "scale": 0.72, "accentColor": "#3d7a7c" },
+            "actors": [
+              { "id": "edouard", "x": -0.35, "z": 0.6, "facing": 1, "expr": "shock", "exprSeq": [{ "at": 0, "expr": "shock" }, { "at": 0.6, "expr": "awe" }], "prop": "magnifier", "crouch": 0.45, "speaking": true }
+            ]
+          },
+          {
+            "beat": 3,
+            "label": "clue",
+            "narration": "His assistant checked the logbook and found the flask had never been washed, leaving an invisible dried plastic film holding every crack together.",
+            "set": "courtyard",
+            "light": "day",
+            "camera": "pull_back",
+            "focusTarget": "center",
+            "dof": 12,
+            "sfx": "footsteps",
+            "heroProp": { "kind": "board", "x": 0.0, "z": -1.0, "yaw": 0.1, "scale": 0.88 },
+            "actors": [
+              { "id": "edouard", "x": -0.8, "z": 0.4, "facing": 1, "expr": "thinking", "exprSeq": [{ "at": 0, "expr": "thinking" }, { "at": 0.65, "expr": "aha" }], "speaking": true },
+              { "id": "assistant", "x": 0.85, "z": 0.45, "enterFrom": [2.2, 0.7], "enterEnd": 0.3, "facing": -1, "expr": "sheepish", "prop": "newspaper" }
+            ]
+          },
+          {
+            "beat": 4,
+            "label": "payoff",
+            "narration": "Within a few years that unwashed bottle became laminated safety glass, the exact idea keeping modern car windshields from shattering on impact.",
+            "set": "street",
+            "light": "sunset",
+            "camera": "rise_reveal",
+            "focusTarget": "center",
+            "dof": 13,
+            "sfx": "ding",
+            "heroProp": { "kind": "signpost", "x": 1.3, "z": -1.0, "yaw": -0.2, "scale": 0.88, "accentColor": "#3d5a80" },
+            "actors": [
+              { "id": "edouard", "x": -0.5, "z": 0.45, "facing": 1, "expr": "smug_content", "arm": "hips", "speaking": true },
+              { "id": "assistant", "x": 0.85, "z": 0.3, "facing": -1, "expr": "grin", "arm": "up" }
+            ]
+          }
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "t05-jembatan-langkah-prajurit",
+      "status": "pending",
+      "language": "id",
+      "topic": "Mengapa tentara dilarang berbaris serempak saat menyeberangi jembatan sejak tahun 1831",
+      "prebuilt": {
+        "slug": "jembatan-langkah-prajurit-1831",
+        "title": "Kenapa Tentara Dilarang Berbaris di Jembatan",
+        "language": "id",
+        "fps": 30,
+        "mood": "tense",
+        "summary": "Pada 1831 di Broughton, Inggris, pasukan yang berbaris seirama membuat jembatan gantung berayun kuat hingga salah satu baut utamanya patah.",
+        "tags": ["shorts", "sejarah", "fisika", "animasi3d", "faktaunik", "jembatan"],
+        "sources": [
+          {
+            "label": "Broughton Suspension Bridge collapse (12 April 1831)",
+            "url": "https://en.wikipedia.org/wiki/Broughton_Suspension_Bridge"
+          }
+        ],
+        "cast": [
+          {
+            "id": "officer",
+            "name": "Komandan",
+            "seed": 15,
+            "fabric": "studs",
+            "scale": 1.0,
+            "outfit": {
+              "jacket": "#2d4fa6",
+              "pants": "#35334a",
+              "boots": "#241726",
+              "hat": "dome",
+              "plume": "#d8302f",
+              "moustache": "#4a3020",
+              "buttons": "#e8c45a",
+              "belt": null,
+              "build": "stout"
+            }
+          },
+          {
+            "id": "soldier",
+            "name": "Prajurit",
+            "seed": 29,
+            "fabric": "quilt",
+            "scale": 0.93,
+            "outfit": {
+              "jacket": "#357650",
+              "pants": "#3d4440",
+              "boots": "#241726",
+              "hat": "shako",
+              "belt": "#f1efe6",
+              "buttons": "#d9dde0",
+              "build": "adult"
+            }
+          }
+        ],
+        "scenes": [
+          {
+            "beat": 1,
+            "label": "hook",
+            "narration": "Pada tahun delapan belas tiga puluh satu, tujuh puluh empat tentara merobohkan jembatan besi baru tanpa menembakkan satu peluru pun.",
+            "set": "bridge",
+            "light": "golden",
+            "camera": "push_in",
+            "focusTarget": "center",
+            "dof": 12,
+            "sfx": "footsteps",
+            "heroProp": { "kind": "bell", "x": 1.55, "z": -1.5, "yaw": -0.25, "scale": 0.8 },
+            "actors": [
+              { "id": "officer", "x": -0.75, "z": 0.45, "facing": 1, "mode": "march", "expr": "stern", "arm": "point", "speaking": true },
+              { "id": "soldier", "x": 0.75, "z": 0.2, "facing": 1, "mode": "march", "expr": "determined" }
+            ]
+          },
+          {
+            "beat": 2,
+            "label": "resonance",
+            "narration": "Saat mereka berbaris dengan irama kaki yang sama persis, jembatan mulai ikut berayun seirama dan getarannya bertambah besar setiap detik.",
+            "set": "bridge",
+            "light": "sunset",
+            "camera": "arc_right",
+            "focusTarget": "soldier",
+            "dof": 13,
+            "sfx": "thud",
+            "actors": [
+              { "id": "officer", "x": -0.85, "z": 0.3, "facing": 1, "expr": "alarmed", "lean": -10, "speaking": true },
+              { "id": "soldier", "x": 0.65, "z": 0.45, "facing": -1, "expr": "shock", "lean": 12, "arm": "up" }
+            ]
+          },
+          {
+            "beat": 3,
+            "label": "explain",
+            "narration": "Seperti mendorong ayunan di waktu yang tepat, dorongan kecil yang serempak membuat baut besi jembatan patah dan puluhan prajurit tercebur ke sungai.",
+            "set": "workshop",
+            "light": "day",
+            "camera": "macro_close",
+            "focusTarget": "prop",
+            "dof": 14,
+            "sfx": "whoosh",
+            "heroProp": { "kind": "bridge_model", "x": 0.25, "z": -0.15, "yaw": 0.18, "scale": 0.95, "accentColor": "#b94a3e" },
+            "actors": [
+              { "id": "officer", "x": -1.05, "z": 0.2, "facing": 1, "expr": "thinking", "arm": "point", "speaking": true }
+            ]
+          },
+          {
+            "beat": 4,
+            "label": "payoff",
+            "narration": "Untungnya tidak ada korban jiwa, dan sejak hari itu militer di seluruh dunia mengeluarkan aturan wajib: pecah langkah setiap melewati jembatan.",
+            "set": "courtyard",
+            "light": "golden",
+            "camera": "rise_reveal",
+            "focusTarget": "center",
+            "dof": 12,
+            "sfx": "chime",
+            "heroProp": { "kind": "signpost", "x": 1.25, "z": -1.0, "yaw": -0.25, "scale": 0.9, "accentColor": "#b94a3e" },
+            "actors": [
+              { "id": "officer", "x": -0.75, "z": 0.45, "facing": 1, "expr": "relief", "arm": "hips", "speaking": true },
+              { "id": "soldier", "x": 0.75, "z": 0.45, "enterFrom": [2.0, 0.8], "enterEnd": 0.4, "facing": -1, "expr": "smile_closed" }
+            ]
+          }
+        ],
+        "words": []
+      }
+    }
+  ]
+}
