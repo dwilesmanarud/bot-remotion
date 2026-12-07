@@ -15,9 +15,11 @@ Steps:
 from __future__ import annotations
 
 import argparse
+import collections
 import datetime as dt
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -40,13 +42,38 @@ def load_dotenv(path: Path) -> None:
         os.environ.setdefault(k, v)
 
 
+TOKEN_RE = re.compile(r"\b\d{8,}:[A-Za-z0-9_-]{20,}\b")
+
+
+def redact_secrets(text: str) -> str:
+    return TOKEN_RE.sub("<REDACTED>", text)
+
+
 def run_step(name: str, cmd: list[str]) -> None:
     print(f"\n========== [{name}] ==========", flush=True)
     print("$ " + " ".join(cmd), flush=True)
     t0 = time.time()
-    proc = subprocess.run(cmd, cwd=str(ROOT))
-    if proc.returncode != 0:
-        raise RuntimeError(f"Step '{name}' failed with exit code {proc.returncode}")
+    tail: collections.deque[str] = collections.deque(maxlen=25)
+    proc = subprocess.Popen(
+        cmd,
+        cwd=str(ROOT),
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+        bufsize=1,
+    )
+    assert proc.stdout is not None
+    for line in proc.stdout:
+        sys.stdout.write(line)
+        sys.stdout.flush()
+        tail.append(line.rstrip())
+    rc = proc.wait()
+    if rc != 0:
+        snippet = redact_secrets("\n".join(tail))
+        detail = f"\n\n{snippet}" if snippet else ""
+        raise RuntimeError(f"Step '{name}' failed with exit code {rc}{detail}")
     print(f"---------- [{name}] OK in {time.time() - t0:.1f}s ----------", flush=True)
 
 

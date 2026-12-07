@@ -276,6 +276,8 @@ def integrated(x):
         return -np.inf
     rel = -0.691 + 10 * np.log10(z[keep].mean()) - 10
     k2 = keep & (L > rel)
+    if not k2.any():
+        return -np.inf
     return -0.691 + 10 * np.log10(z[k2].mean())
 
 

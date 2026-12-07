@@ -19,6 +19,7 @@ import os
 import random
 import subprocess
 import sys
+import traceback
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -156,9 +157,32 @@ def synthesize_music(dur: float, mood: str, seed: int):
     return np.stack([left, right], axis=0)
 
 
+def decode_audio_f64(path: Path, channels: int = 1, loop_dur: float | None = None):
+    """Decode any audio/WAV (including 24-bit WAVE_FORMAT_EXTENSIBLE from ffmpeg 6.x) to (ch, N) float64."""
+    import numpy as np  # type: ignore
+
+    cmd = ["ffmpeg", "-v", "error"]
+    if loop_dur is not None:
+        cmd += ["-stream_loop", "-1"]
+    cmd += ["-i", str(path)]
+    if loop_dur is not None:
+        cmd += ["-t", f"{loop_dur:.4f}"]
+    cmd += ["-ar", str(SR), "-ac", str(channels), "-f", "f64le", "pipe:1"]
+    raw = subprocess.check_output(cmd)
+    arr = np.frombuffer(raw, dtype="<f8").copy()
+    if channels == 1:
+        return arr[None, :]
+    frames = len(arr) // channels
+    return arr[: frames * channels].reshape(frames, channels).T
+
+
+def safe_round(val: float, ndigits: int = 2) -> float | None:
+    f = float(val)
+    return round(f, ndigits) if math.isfinite(f) else None
+
+
 def load_cc0_music(music_dir: Path, dur: float, seed: int):
     import numpy as np  # type: ignore
-    from dsp import read_wav  # type: ignore
 
     tracks = sorted(
         p for p in music_dir.glob("*")
@@ -167,23 +191,12 @@ def load_cc0_music(music_dir: Path, dur: float, seed: int):
     if not tracks:
         return None
     pick = tracks[seed % len(tracks)]
-    tmp_wav = music_dir / ".tmp_bed_48k.wav"
-    try:
-        subprocess.run([
-            "ffmpeg", "-y", "-loglevel", "error",
-            "-stream_loop", "-1", "-i", str(pick),
-            "-t", f"{dur:.4f}",
-            "-ar", str(SR), "-ac", "2", "-c:a", "pcm_s24le",
-            str(tmp_wav),
-        ], check=True)
-        arr, _ = read_wav(str(tmp_wav))
-        n = int(round(dur * SR))
-        out = np.zeros((2, n), dtype=np.float64)
-        m = min(n, arr.shape[1])
-        out[:, :m] = arr[:2, :m]
-        return out, pick.name
-    finally:
-        tmp_wav.unlink(missing_ok=True)
+    arr = decode_audio_f64(pick, channels=2, loop_dur=dur)
+    n = int(round(dur * SR))
+    out = np.zeros((2, n), dtype=np.float64)
+    m = min(n, arr.shape[1])
+    out[:, :m] = arr[:2, :m]
+    return out, pick.name
 
 
 def synthesize_sfx(dur: float, scenes: list[dict], seed: int):
@@ -259,14 +272,12 @@ def apply_limiter(buf, ceil_dbtp: float = CEIL_DBTP):
 def mix_with_dsp(voice_wav: Path, ep: dict, out_wav: Path, stems_dir: Path, music_dir: Path) -> dict:
     import numpy as np  # type: ignore
     from scipy.ndimage import gaussian_filter1d  # type: ignore
-    from dsp import read_wav, write_wav, integrated, true_peak, dbg, st  # type: ignore
+    from dsp import write_wav, integrated, true_peak, dbg, st  # type: ignore
 
-    v_raw, sr = read_wav(str(voice_wav))
-    if sr != SR:
-        raise RuntimeError(f"Expected 48 kHz voice.wav, got {sr}")
-    v_mono = v_raw[0] if v_raw.shape[0] == 1 else v_raw.mean(0)
+    v_raw = decode_audio_f64(voice_wav, channels=1)
+    v_mono = v_raw[0]
     dur = float(ep.get("renderDurationSec") or (len(v_mono) / SR + 0.45))
-    n = int(round(dur * SR))
+    n = max(SR // 4, int(round(dur * SR)))
 
     voice = np.zeros(n, dtype=np.float64)
     voice[: min(n, len(v_mono))] = v_mono[:n]
@@ -315,10 +326,10 @@ def mix_with_dsp(voice_wav: Path, ep: dict, out_wav: Path, stems_dir: Path, musi
     master_db = (TARGET_LUFS - mix_lufs) if (math.isfinite(mix_lufs) and mix_lufs > -70) else 0.0
     mg = dbg(max(-18.0, min(18.0, master_db)))
 
-    voice_out = voice_st * mg
-    music_out = music_ducked * mg
-    sfx_out = sfx_st * mg
-    master = apply_limiter(voice_out + music_out + sfx_out, CEIL_DBTP)
+    voice_out = np.nan_to_num(voice_st * mg, nan=0.0, posinf=1.0, neginf=-1.0)
+    music_out = np.nan_to_num(music_ducked * mg, nan=0.0, posinf=1.0, neginf=-1.0)
+    sfx_out = np.nan_to_num(sfx_st * mg, nan=0.0, posinf=1.0, neginf=-1.0)
+    master = np.nan_to_num(apply_limiter(voice_out + music_out + sfx_out, CEIL_DBTP), nan=0.0, posinf=1.0, neginf=-1.0)
 
     stems_dir.mkdir(parents=True, exist_ok=True)
     write_wav(str(stems_dir / "voice.wav"), voice_out)
@@ -330,10 +341,10 @@ def mix_with_dsp(voice_wav: Path, ep: dict, out_wav: Path, stems_dir: Path, musi
         "engine": "dsp_python",
         "duration_sec": round(dur, 3),
         "music_source": music_src,
-        "integrated_lufs": round(float(integrated(master)), 2),
-        "true_peak_dbtp": round(float(true_peak(master)), 2),
-        "voice_lufs": round(float(integrated(voice_out)), 2),
-        "music_lufs": round(float(integrated(music_out)), 2),
+        "integrated_lufs": safe_round(integrated(master)),
+        "true_peak_dbtp": safe_round(true_peak(master)),
+        "voice_lufs": safe_round(integrated(voice_out)),
+        "music_lufs": safe_round(integrated(music_out)),
     }
 
 
@@ -380,6 +391,11 @@ def main() -> int:
     except ImportError as exc:
         print(f"[mix_audio] WARN: {exc}; using ffmpeg loudnorm fallback.", file=sys.stderr)
         report = mix_with_ffmpeg_fallback(voice, ep, out)
+    except Exception as exc:
+        print(f"[mix_audio] WARN: dsp_python failed ({exc!r}); using ffmpeg loudnorm fallback.", file=sys.stderr)
+        traceback.print_exc()
+        report = mix_with_ffmpeg_fallback(voice, ep, out)
+        report["dsp_error"] = repr(exc)
 
     rep_path = Path(args.report) if args.report else out.with_name("audio_report.json")
     rep_path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
