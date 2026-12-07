@@ -14,6 +14,7 @@ Supports:
 from __future__ import annotations
 
 import argparse
+import datetime as dt
 import json
 import os
 import re
@@ -420,10 +421,40 @@ def write_sources_md(ep: dict, path: Path) -> None:
     path.write_text("\n".join(lines), encoding="utf-8")
 
 
+def resolve_provider() -> str:
+    raw = os.environ.get("LLM_PROVIDER", "auto").strip().lower()
+    if raw in {"", "auto"}:
+        if os.environ.get("GEMINI_API_KEY", "").strip():
+            return "gemini"
+        if os.environ.get("LLM_API_KEY", "").strip():
+            return "openai_compat"
+        return "none"
+    return raw
+
+
+def build_auto_topic_prompt(avoid_list: list[str], lang: str) -> str:
+    avoid_text = "\n".join(f"- {t}" for t in avoid_list[-40:]) if avoid_list else "- (none yet)"
+    base = build_llm_prompt(
+        "PICK ONE surprising, real, verifiable historical invention, scientific accident, "
+        "or clever engineering quirk (weird choice that turned out right / accidental breakthrough) "
+        "that is NOT related to any previously covered topic below.",
+        lang,
+    )
+    return f"{base}\n\nDO NOT repeat or overlap with these already-used topics/titles:\n{avoid_text}"
+
+
+def call_llm(provider: str, prompt: str) -> dict:
+    return call_gemini(prompt) if provider == "gemini" else call_openai_compat(prompt)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--topics", default="data/topics.json")
     ap.add_argument("--topic-id", default="", help="Pick specific topic id (even if already done)")
+    ap.add_argument("--topic", default="", help="Ad-hoc custom topic text generated directly via LLM")
+    ap.add_argument("--lang", default="", help="Override language (id or en) for custom/auto topics")
+    ap.add_argument("--auto-topic", action="store_true", help="Let LLM invent a fresh non-repeating topic when queue is empty")
+    ap.add_argument("--force-llm", action="store_true", help="Call LLM even if topic has a prebuilt episode")
     ap.add_argument("--run-dir", required=True)
     ap.add_argument("--recycle", action="store_true", help="Loop back to oldest done item when queue is empty")
     ap.add_argument("--dry-mark", action="store_true", help="Do not mutate topics.json status")
@@ -433,14 +464,42 @@ def main() -> int:
     run_dir = Path(args.run_dir)
     run_dir.mkdir(parents=True, exist_ok=True)
 
-    queue = json.loads(topics_path.read_text(encoding="utf-8"))
-    items = queue.get("items", [])
-    if not items:
-        print("ERROR: data/topics.json has no items.", file=sys.stderr)
-        return 1
+    queue = json.loads(topics_path.read_text(encoding="utf-8")) if topics_path.exists() else {"version": 1, "items": []}
+    items = queue.setdefault("items", [])
+
+    provider = resolve_provider()
+    allow_fallback = os.environ.get("LLM_FALLBACK", "1") == "1"
+    force_llm = args.force_llm or os.environ.get("FORCE_LLM", "0") == "1"
+    auto_topic = args.auto_topic or os.environ.get("AUTO_TOPIC", "0") == "1"
+    default_lang = (args.lang or os.environ.get("DEFAULT_LANG", "id")).strip().lower()
+    if default_lang not in {"id", "en"}:
+        default_lang = "id"
 
     chosen = None
-    if args.topic_id:
+    is_new_item = False
+    raw_ep = None
+    source_mode = "prebuilt"
+
+    custom_text = args.topic.strip()
+    if custom_text:
+        if provider not in {"gemini", "openai_compat"}:
+            raise RuntimeError(
+                "Custom --topic requires GEMINI_API_KEY (or LLM_API_KEY). "
+                "Add GEMINI_API_KEY in GitHub Secrets first."
+            )
+        lang = default_lang
+        print(f"[generate_episode] Calling LLM provider={provider} for custom topic ({lang})...")
+        raw_ep = call_llm(provider, build_llm_prompt(custom_text, lang))
+        source_mode = f"llm:{provider}:custom"
+        stamp = dt.datetime.now().strftime("%Y%m%d-%H%M")
+        chosen = {
+            "id": f"custom-{stamp}-{slugify(custom_text)[:24]}",
+            "status": "pending",
+            "language": lang,
+            "topic": custom_text,
+        }
+        is_new_item = True
+    elif args.topic_id:
         for it in items:
             if it.get("id") == args.topic_id:
                 chosen = it
@@ -448,31 +507,57 @@ def main() -> int:
         if chosen is None:
             print(f"ERROR: topic id '{args.topic_id}' not found.", file=sys.stderr)
             return 1
+        lang = chosen.get("language") or default_lang
     else:
         for it in items:
             if it.get("status", "pending") == "pending":
+                # If offline (no API key), prefer items with prebuilt scripts so an API-only item doesn't block prebuilt ones
+                if provider == "none" and not it.get("prebuilt"):
+                    continue
                 chosen = it
                 break
-        if chosen is None and (args.recycle or os.environ.get("RECYCLE_TOPICS", "0") == "1"):
+        if chosen is None and auto_topic and provider in {"gemini", "openai_compat"}:
+            lang = default_lang
+            avoid = []
             for it in items:
-                it["status"] = "pending"
-            chosen = items[0]
+                if it.get("topic"):
+                    avoid.append(str(it["topic"]))
+                pb_title = (it.get("prebuilt") or {}).get("title")
+                if pb_title:
+                    avoid.append(str(pb_title))
+                if it.get("generated_title"):
+                    avoid.append(str(it["generated_title"]))
+            print(f"[generate_episode] Queue empty -> auto-generating fresh unique topic via {provider} ({lang})...")
+            raw_ep = call_llm(provider, build_auto_topic_prompt(avoid, lang))
+            source_mode = f"llm:{provider}:auto"
+            stamp = dt.datetime.now().strftime("%Y%m%d-%H%M")
+            gen_title = str(raw_ep.get("title") or "Auto Story")
+            chosen = {
+                "id": f"auto-{stamp}-{slugify(gen_title)[:24]}",
+                "status": "pending",
+                "language": lang,
+                "topic": str(raw_ep.get("summary") or gen_title)[:220],
+                "generated_title": gen_title,
+            }
+            is_new_item = True
+        elif chosen is None and (args.recycle or os.environ.get("RECYCLE_TOPICS", "0") == "1"):
+            for it in items:
+                if provider != "none" or it.get("prebuilt"):
+                    it["status"] = "pending"
+            chosen = next((it for it in items if it.get("status") == "pending"), None)
+            lang = (chosen or {}).get("language") or default_lang
+        elif chosen is not None:
+            lang = chosen.get("language") or default_lang
+
         if chosen is None:
-            print("NO_PENDING_TOPICS: all topics in data/topics.json are already done.")
+            print("NO_PENDING_TOPICS: all topics in data/topics.json are already done (add GEMINI_API_KEY for AUTO_TOPIC).")
             return 2
 
-    lang = chosen.get("language") or os.environ.get("DEFAULT_LANG", "id")
-    provider = os.environ.get("LLM_PROVIDER", "none").strip().lower()
-    allow_fallback = os.environ.get("LLM_FALLBACK", "1") == "1"
-
-    raw_ep = None
-    source_mode = "prebuilt"
-
-    if provider in {"gemini", "openai_compat"} and (not chosen.get("prebuilt") or os.environ.get("FORCE_LLM", "0") == "1"):
+    if raw_ep is None and provider in {"gemini", "openai_compat"} and (not chosen.get("prebuilt") or force_llm):
         prompt = build_llm_prompt(chosen["topic"], lang)
         try:
             print(f"[generate_episode] Calling LLM provider={provider} for topic={chosen['id']}...")
-            raw_ep = call_gemini(prompt) if provider == "gemini" else call_openai_compat(prompt)
+            raw_ep = call_llm(provider, prompt)
             source_mode = f"llm:{provider}"
         except (urllib.error.URLError, RuntimeError, KeyError, ValueError, json.JSONDecodeError) as exc:
             print(f"[generate_episode] WARN: LLM call failed ({exc}).", file=sys.stderr)
@@ -485,8 +570,8 @@ def main() -> int:
             source_mode = "prebuilt"
         else:
             raise RuntimeError(
-                f"Topic '{chosen['id']}' has no 'prebuilt' data and LLM_PROVIDER='{provider}'. "
-                "Set LLM_PROVIDER=gemini or openai_compat with an API key, or add a prebuilt episode."
+                f"Topic '{chosen['id']}' has no 'prebuilt' data and LLM_PROVIDER resolved to '{provider}'. "
+                "Add GEMINI_API_KEY (or LLM_API_KEY) in GitHub Secrets / .env."
             )
 
     ep = validate_episode(raw_ep, lang)
@@ -513,6 +598,10 @@ def main() -> int:
 
     if not args.dry_mark:
         chosen["status"] = "processing"
+        if source_mode.startswith("llm:"):
+            chosen["generated_title"] = ep["title"]
+        if is_new_item:
+            items.append(chosen)
         topics_path.write_text(json.dumps(queue, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     print(f"[generate_episode] Ready: {ep['title']} ({meta['scene_count']} scenes, {meta['word_count']} words, mode={source_mode})")

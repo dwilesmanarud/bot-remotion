@@ -107,6 +107,10 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--topics", default="data/topics.json")
     ap.add_argument("--topic-id", default="", help="Render a specific topic id")
+    ap.add_argument("--topic", default="", help="Custom topic text (requires GEMINI_API_KEY / LLM_API_KEY)")
+    ap.add_argument("--lang", default="", help="Override language (id or en) for custom/auto topics")
+    ap.add_argument("--auto-topic", action="store_true", help="Let LLM invent a fresh topic when queue is empty")
+    ap.add_argument("--force-llm", action="store_true", help="Force LLM script generation even for prebuilt topics")
     ap.add_argument("--profile", default=os.environ.get("RENDER_PROFILE", "cpu_hd"))
     ap.add_argument("--tts", default=os.environ.get("TTS_ENGINE", "piper"))
     ap.add_argument("--range", default="", help="Optional frame range for quick test (e.g. 0-119)")
@@ -133,10 +137,12 @@ def main() -> int:
         rc = run_once(args, py, topics_path, out_root, notify_empty=True)
         return 0 if rc in (0, 2) else rc
 
+    auto_active = args.auto_topic or os.environ.get("AUTO_TOPIC", "0") == "1"
+    max_videos = args.max_videos if args.max_videos > 0 else (3 if auto_active else 0)
     rendered = 0
     while True:
-        if args.max_videos > 0 and rendered >= args.max_videos:
-            print(f"[run_daily] Reached --max-videos={args.max_videos}. Stopping cleanly.")
+        if max_videos > 0 and rendered >= max_videos:
+            print(f"[run_daily] Reached max_videos={max_videos}. Stopping cleanly.")
             return 0
         rc = run_once(args, py, topics_path, out_root, notify_empty=(rendered == 0))
         if rc == 2:
@@ -145,7 +151,7 @@ def main() -> int:
         if rc != 0:
             return rc
         rendered += 1
-        if args.topic_id:
+        if args.topic_id or args.topic:
             return 0
 
 
@@ -160,6 +166,14 @@ def run_once(args: argparse.Namespace, py: str, topics_path: Path, out_root: Pat
         gen_cmd = [py, "pipeline/generate_episode.py", "--topics", str(topics_path), "--run-dir", str(run_dir)]
         if args.topic_id:
             gen_cmd += ["--topic-id", args.topic_id]
+        if args.topic:
+            gen_cmd += ["--topic", args.topic]
+        if args.lang:
+            gen_cmd += ["--lang", args.lang]
+        if args.auto_topic:
+            gen_cmd.append("--auto-topic")
+        if args.force_llm:
+            gen_cmd.append("--force-llm")
         if args.dry_mark:
             gen_cmd.append("--dry-mark")
         proc = subprocess.run(gen_cmd, cwd=str(ROOT))

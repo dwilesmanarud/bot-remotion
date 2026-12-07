@@ -36,10 +36,28 @@ on:
           - piper
           - edge
       topic_id:
-        description: "Opsional: render topic id tertentu (mis. t01-stetoskop-kertas)"
+        description: "Opsional: render topic id tertentu (mis. t06-velcro-1941)"
         required: false
         default: ""
         type: string
+      custom_topic:
+        description: "Opsional: ketik ide topik bebas 1 kalimat (langsung ditulis Gemini, tanpa edit JSON!)"
+        required: false
+        default: ""
+        type: string
+      language:
+        description: "Bahasa untuk custom_topic / auto-ide Gemini"
+        required: true
+        default: "id"
+        type: choice
+        options:
+          - id
+          - en
+      force_llm:
+        description: "Paksa Gemini menulis ulang naskah meski topik punya prebuilt"
+        required: false
+        default: false
+        type: boolean
       range:
         description: "Opsional: range frame untuk tes cepat (mis. 0-119 = 4 detik)"
         required: false
@@ -197,7 +215,14 @@ jobs:
           EXPORT_GREEN_CAPTIONS: "1"
           EXPORT_ALPHA: "0"
           CAPTION_FONT: /usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf
-          LLM_PROVIDER: ${{ vars.LLM_PROVIDER || 'none' }}
+          CUSTOM_TOPIC: ${{ inputs.custom_topic }}
+          TOPIC_ID: ${{ inputs.topic_id }}
+          FRAME_RANGE: ${{ inputs.range }}
+          INPUT_LANG: ${{ inputs.language }}
+          MAX_VIDEOS: ${{ inputs.max_videos || '1' }}
+          DEFAULT_LANG: ${{ inputs.language || vars.DEFAULT_LANG || 'id' }}
+          LLM_PROVIDER: ${{ vars.LLM_PROVIDER || 'auto' }}
+          AUTO_TOPIC: ${{ vars.AUTO_TOPIC || '1' }}
           LLM_FALLBACK: "1"
           RECYCLE_TOPICS: ${{ vars.RECYCLE_TOPICS || '0' }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -210,14 +235,23 @@ jobs:
           TELEGRAM_MAX_MB: "48"
         run: |
           ARGS=(--profile "$RENDER_PROFILE" --tts "$TTS_ENGINE")
-          if [ -n "${{ inputs.topic_id }}" ]; then
-            ARGS+=(--topic-id "${{ inputs.topic_id }}")
+          if [ -n "$TOPIC_ID" ]; then
+            ARGS+=(--topic-id "$TOPIC_ID")
           fi
-          if [ -n "${{ inputs.range }}" ]; then
-            ARGS+=(--range "${{ inputs.range }}")
+          if [ -n "$CUSTOM_TOPIC" ]; then
+            ARGS+=(--topic "$CUSTOM_TOPIC")
+          fi
+          if [ -n "$INPUT_LANG" ]; then
+            ARGS+=(--lang "$INPUT_LANG")
+          fi
+          if [ "${{ inputs.force_llm }}" = "true" ]; then
+            ARGS+=(--force-llm)
+          fi
+          if [ -n "$FRAME_RANGE" ]; then
+            ARGS+=(--range "$FRAME_RANGE")
           fi
           if [ "${{ inputs.drain }}" = "true" ]; then
-            ARGS+=(--drain --max-videos "${{ inputs.max_videos || '1' }}")
+            ARGS+=(--drain --max-videos "$MAX_VIDEOS")
           fi
           if [ "${{ inputs.dry_mark }}" = "true" ]; then
             ARGS+=(--dry-mark)

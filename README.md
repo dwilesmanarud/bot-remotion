@@ -49,7 +49,7 @@ Seluruh pipeline (Piper TTS → `faster-whisper` → mix audio → render Remoti
 1. Buka repo GitHub Anda → **Settings → Secrets and variables → Actions → New repository secret**, tambahkan:
    - `TELEGRAM_BOT_TOKEN` — token bot dari `@BotFather`
    - `TELEGRAM_CHAT_ID` — ID chat Anda (contoh `1181650807`)
-   - *(Opsional)* `GEMINI_API_KEY` jika ingin naskah otomatis AI (set variable `LLM_PROVIDER` = `gemini`).
+   - *(Opsional)* `GEMINI_API_KEY` (gratis dari https://aistudio.google.com/apikey) — otomatis terdeteksi (`LLM_PROVIDER=auto`) untuk menulis naskah `custom_topic` dan membuat ide topik baru otomatis (`AUTO_TOPIC=1`) saat antrean habis, tanpa perlu atur *Variables* atau edit JSON.
 2. Pastikan **Settings → Actions → General → Workflow permissions** memilih **Read and write permissions** (agar status `done` otomatis tersimpan ke `data/topics.json`).
 3. Buka tab **Actions → Render Video 3D (GitHub Actions - Tanpa VPS) → Run workflow**:
    - Untuk **tes cepat pertama**, pilih `profile: cpu_preview`, isi `range: 0-119` (4 detik), centang `dry_mark: true`, lalu klik **Run workflow**.
