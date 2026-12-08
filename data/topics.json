@@ -3,7 +3,7 @@
   "items": [
     {
       "id": "t01-stetoskop-kertas",
-      "status": "pending",
+      "status": "done",
       "language": "id",
       "topic": "Dokter tahun 1816 yang menggulung kertas karena canggung memeriksa pasien dan malah menemukan stetoskop",
       "prebuilt": {
@@ -13,7 +13,14 @@
         "fps": 30,
         "mood": "curious",
         "summary": "Pada 1816 di Paris, dokter René Laennec menggulung kertas menjadi tabung agar tidak menempelkan telinga langsung ke dada pasien—dan detak jantung justru terdengar lebih jelas.",
-        "tags": ["shorts", "sejarah", "animasi3d", "faktaunik", "sains", "stetoskop"],
+        "tags": [
+          "shorts",
+          "sejarah",
+          "animasi3d",
+          "faktaunik",
+          "sains",
+          "stetoskop"
+        ],
         "sources": [
           {
             "label": "Encyclopaedia Britannica — René Laennec & Stethoscope (1816)",
@@ -82,10 +89,43 @@
             "focusTarget": "doctor",
             "dof": 12,
             "sfx": "pop",
-            "heroProp": { "kind": "workbench", "x": 0.1, "z": -1.2, "yaw": 0.1, "scale": 0.85, "accentColor": "#b8383f" },
+            "heroProp": {
+              "kind": "workbench",
+              "x": 0.1,
+              "z": -1.2,
+              "yaw": 0.1,
+              "scale": 0.85,
+              "accentColor": "#b8383f"
+            },
             "actors": [
-              { "id": "doctor", "x": -0.85, "z": 0.35, "facing": 1, "expr": "nervous", "exprSeq": [{ "at": 0, "expr": "worried" }, { "at": 0.55, "expr": "awkward" }], "prop": "scroll", "speaking": true, "lean": 5 },
-              { "id": "patient", "x": 0.85, "z": 0.25, "facing": -1, "expr": "confused", "arm": "fold" }
+              {
+                "id": "doctor",
+                "x": -0.85,
+                "z": 0.35,
+                "facing": 1,
+                "expr": "nervous",
+                "exprSeq": [
+                  {
+                    "at": 0,
+                    "expr": "worried"
+                  },
+                  {
+                    "at": 0.55,
+                    "expr": "awkward"
+                  }
+                ],
+                "prop": "scroll",
+                "speaking": true,
+                "lean": 5
+              },
+              {
+                "id": "patient",
+                "x": 0.85,
+                "z": 0.25,
+                "facing": -1,
+                "expr": "confused",
+                "arm": "fold"
+              }
             ]
           },
           {
@@ -99,10 +139,33 @@
             "focusTarget": "center",
             "dof": 11,
             "sfx": "whoosh",
-            "heroProp": { "kind": "lectern", "x": 1.65, "z": -1.4, "yaw": -0.35, "scale": 0.85 },
+            "heroProp": {
+              "kind": "lectern",
+              "x": 1.65,
+              "z": -1.4,
+              "yaw": -0.35,
+              "scale": 0.85
+            },
             "actors": [
-              { "id": "doctor", "x": -1.05, "z": 0.4, "facing": 1, "expr": "sheepish", "arm": "shrug", "speaking": true, "lean": -6 },
-              { "id": "patient", "x": 0.65, "z": 0.25, "facing": -1, "mode": "sit", "expr": "deadpan", "arm": "chest" }
+              {
+                "id": "doctor",
+                "x": -1.05,
+                "z": 0.4,
+                "facing": 1,
+                "expr": "sheepish",
+                "arm": "shrug",
+                "speaking": true,
+                "lean": -6
+              },
+              {
+                "id": "patient",
+                "x": 0.65,
+                "z": 0.25,
+                "facing": -1,
+                "mode": "sit",
+                "expr": "deadpan",
+                "arm": "chest"
+              }
             ]
           },
           {
@@ -116,9 +179,39 @@
             "focusTarget": "doctor",
             "dof": 13,
             "sfx": "chime",
-            "heroProp": { "kind": "signpost", "x": 1.35, "z": -1.1, "yaw": -0.25, "scale": 0.9, "accentColor": "#3d7a7c" },
+            "heroProp": {
+              "kind": "signpost",
+              "x": 1.35,
+              "z": -1.1,
+              "yaw": -0.25,
+              "scale": 0.9,
+              "accentColor": "#3d7a7c"
+            },
             "actors": [
-              { "id": "doctor", "x": -0.35, "z": 0.55, "enterFrom": [-2.2, 0.8], "enterEnd": 0.3, "facing": 1, "expr": "thinking", "exprSeq": [{ "at": 0, "expr": "thinking" }, { "at": 0.55, "expr": "idea" }], "arm": "up", "speaking": true }
+              {
+                "id": "doctor",
+                "x": -0.35,
+                "z": 0.55,
+                "enterFrom": [
+                  -2.2,
+                  0.8
+                ],
+                "enterEnd": 0.3,
+                "facing": 1,
+                "expr": "thinking",
+                "exprSeq": [
+                  {
+                    "at": 0,
+                    "expr": "thinking"
+                  },
+                  {
+                    "at": 0.55,
+                    "expr": "idea"
+                  }
+                ],
+                "arm": "up",
+                "speaking": true
+              }
             ]
           },
           {
@@ -132,9 +225,34 @@
             "focusTarget": "doctor",
             "dof": 15,
             "sfx": "ding",
-            "heroProp": { "kind": "blueprint_table", "x": 0.95, "z": -0.8, "yaw": -0.2, "scale": 0.8 },
+            "heroProp": {
+              "kind": "blueprint_table",
+              "x": 0.95,
+              "z": -0.8,
+              "yaw": -0.2,
+              "scale": 0.8
+            },
             "actors": [
-              { "id": "doctor", "x": -0.3, "z": 0.7, "facing": 1, "expr": "thinking", "exprSeq": [{ "at": 0, "expr": "determined" }, { "at": 0.6, "expr": "shock" }], "prop": "scroll", "speaking": true, "lean": 9 }
+              {
+                "id": "doctor",
+                "x": -0.3,
+                "z": 0.7,
+                "facing": 1,
+                "expr": "thinking",
+                "exprSeq": [
+                  {
+                    "at": 0,
+                    "expr": "determined"
+                  },
+                  {
+                    "at": 0.6,
+                    "expr": "shock"
+                  }
+                ],
+                "prop": "scroll",
+                "speaking": true,
+                "lean": 9
+              }
             ]
           },
           {
@@ -148,10 +266,48 @@
             "focusTarget": "center",
             "dof": 12,
             "sfx": "footsteps",
-            "heroProp": { "kind": "board", "x": 0.0, "z": -1.0, "yaw": 0.1, "scale": 0.85, "accentColor": "#b8383f" },
+            "heroProp": {
+              "kind": "board",
+              "x": 0.0,
+              "z": -1.0,
+              "yaw": 0.1,
+              "scale": 0.85,
+              "accentColor": "#b8383f"
+            },
             "actors": [
-              { "id": "doctor", "x": -0.85, "z": 0.35, "facing": 1, "expr": "delighted", "prop": "stethoscope", "arm": "point", "speaking": true },
-              { "id": "peer", "x": 0.85, "z": 0.5, "enterFrom": [2.4, 0.7], "enterEnd": 0.32, "facing": -1, "expr": "skeptic", "exprSeq": [{ "at": 0, "expr": "skeptic" }, { "at": 0.65, "expr": "awe" }], "arm": "hips" }
+              {
+                "id": "doctor",
+                "x": -0.85,
+                "z": 0.35,
+                "facing": 1,
+                "expr": "delighted",
+                "prop": "stethoscope",
+                "arm": "point",
+                "speaking": true
+              },
+              {
+                "id": "peer",
+                "x": 0.85,
+                "z": 0.5,
+                "enterFrom": [
+                  2.4,
+                  0.7
+                ],
+                "enterEnd": 0.32,
+                "facing": -1,
+                "expr": "skeptic",
+                "exprSeq": [
+                  {
+                    "at": 0,
+                    "expr": "skeptic"
+                  },
+                  {
+                    "at": 0.65,
+                    "expr": "awe"
+                  }
+                ],
+                "arm": "hips"
+              }
             ]
           },
           {
@@ -165,15 +321,38 @@
             "focusTarget": "doctor",
             "dof": 13,
             "sfx": "chime",
-            "heroProp": { "kind": "lectern", "x": -0.05, "z": -1.0, "yaw": 0.0, "scale": 0.88 },
+            "heroProp": {
+              "kind": "lectern",
+              "x": -0.05,
+              "z": -1.0,
+              "yaw": 0.0,
+              "scale": 0.88
+            },
             "actors": [
-              { "id": "doctor", "x": -0.25, "z": 0.5, "facing": 1, "expr": "smug_content", "prop": "stethoscope", "speaking": true },
-              { "id": "peer", "x": 1.1, "z": 0.1, "facing": -1, "expr": "grin", "arm": "up" }
+              {
+                "id": "doctor",
+                "x": -0.25,
+                "z": 0.5,
+                "facing": 1,
+                "expr": "smug_content",
+                "prop": "stethoscope",
+                "speaking": true
+              },
+              {
+                "id": "peer",
+                "x": 1.1,
+                "z": 0.1,
+                "facing": -1,
+                "expr": "grin",
+                "arm": "up"
+              }
             ]
           }
         ],
         "words": []
-      }
+      },
+      "last_run": "2026-12-08T07:26:03",
+      "last_output_dir": "run_20261208_055442"
     },
     {
       "id": "t02-tutup-gorong-bulat",
@@ -187,7 +366,14 @@
         "fps": 30,
         "mood": "playful",
         "summary": "Alasan sederhana geometri di balik tutup got besi yang selalu berbentuk lingkaran: diameter konstan membuatnya mustahil jatuh ke lubangnya sendiri.",
-        "tags": ["shorts", "sains", "matematika", "animasi3d", "faktaunik", "desain"],
+        "tags": [
+          "shorts",
+          "sains",
+          "matematika",
+          "animasi3d",
+          "faktaunik",
+          "desain"
+        ],
         "sources": [
           {
             "label": "Constant-width curve geometry (Circle diameter vs square diagonal sqrt(2)*s)",
@@ -239,10 +425,33 @@
             "focusTarget": "worker",
             "dof": 12,
             "sfx": "pop",
-            "heroProp": { "kind": "signpost", "x": 1.25, "z": -0.9, "yaw": -0.2, "scale": 0.88, "accentColor": "#c7682e" },
+            "heroProp": {
+              "kind": "signpost",
+              "x": 1.25,
+              "z": -0.9,
+              "yaw": -0.2,
+              "scale": 0.88,
+              "accentColor": "#c7682e"
+            },
             "actors": [
-              { "id": "worker", "x": -0.65, "z": 0.45, "facing": 1, "expr": "confused", "arm": "shrug", "speaking": true },
-              { "id": "boss", "x": 0.85, "z": 0.3, "facing": -1, "expr": "skeptic", "arm": "hips", "prop": "magnifier" }
+              {
+                "id": "worker",
+                "x": -0.65,
+                "z": 0.45,
+                "facing": 1,
+                "expr": "confused",
+                "arm": "shrug",
+                "speaking": true
+              },
+              {
+                "id": "boss",
+                "x": 0.85,
+                "z": 0.3,
+                "facing": -1,
+                "expr": "skeptic",
+                "arm": "hips",
+                "prop": "magnifier"
+              }
             ]
           },
           {
@@ -255,10 +464,42 @@
             "focusTarget": "worker",
             "dof": 13,
             "sfx": "thud",
-            "heroProp": { "kind": "crate", "x": 0.45, "z": -0.35, "yaw": 0.65, "scale": 0.85, "accentColor": "#b8383f" },
+            "heroProp": {
+              "kind": "crate",
+              "x": 0.45,
+              "z": -0.35,
+              "yaw": 0.65,
+              "scale": 0.85,
+              "accentColor": "#b8383f"
+            },
             "actors": [
-              { "id": "worker", "x": -0.8, "z": 0.5, "facing": 1, "expr": "alarmed", "exprSeq": [{ "at": 0, "expr": "worried" }, { "at": 0.6, "expr": "shock" }], "lean": 12, "speaking": true },
-              { "id": "boss", "x": 0.95, "z": 0.35, "facing": -1, "expr": "fear", "arm": "up" }
+              {
+                "id": "worker",
+                "x": -0.8,
+                "z": 0.5,
+                "facing": 1,
+                "expr": "alarmed",
+                "exprSeq": [
+                  {
+                    "at": 0,
+                    "expr": "worried"
+                  },
+                  {
+                    "at": 0.6,
+                    "expr": "shock"
+                  }
+                ],
+                "lean": 12,
+                "speaking": true
+              },
+              {
+                "id": "boss",
+                "x": 0.95,
+                "z": 0.35,
+                "facing": -1,
+                "expr": "fear",
+                "arm": "up"
+              }
             ]
           },
           {
@@ -271,9 +512,24 @@
             "focusTarget": "boss",
             "dof": 14,
             "sfx": "whoosh",
-            "heroProp": { "kind": "blueprint_table", "x": 0.55, "z": -0.7, "yaw": -0.25, "scale": 0.86 },
+            "heroProp": {
+              "kind": "blueprint_table",
+              "x": 0.55,
+              "z": -0.7,
+              "yaw": -0.25,
+              "scale": 0.86
+            },
             "actors": [
-              { "id": "boss", "x": -0.45, "z": 0.6, "facing": 1, "expr": "determined", "prop": "calculator", "speaking": true, "arm": "point" }
+              {
+                "id": "boss",
+                "x": -0.45,
+                "z": 0.6,
+                "facing": 1,
+                "expr": "determined",
+                "prop": "calculator",
+                "speaking": true,
+                "arm": "point"
+              }
             ]
           },
           {
@@ -286,10 +542,32 @@
             "focusTarget": "center",
             "dof": 12,
             "sfx": "chime",
-            "heroProp": { "kind": "board", "x": 0.05, "z": -0.95, "yaw": 0.08, "scale": 0.88, "accentColor": "#3d7a7c" },
+            "heroProp": {
+              "kind": "board",
+              "x": 0.05,
+              "z": -0.95,
+              "yaw": 0.08,
+              "scale": 0.88,
+              "accentColor": "#3d7a7c"
+            },
             "actors": [
-              { "id": "worker", "x": -0.8, "z": 0.45, "facing": 1, "expr": "aha", "arm": "up", "speaking": true },
-              { "id": "boss", "x": 0.8, "z": 0.35, "facing": -1, "expr": "smug", "arm": "fold" }
+              {
+                "id": "worker",
+                "x": -0.8,
+                "z": 0.45,
+                "facing": 1,
+                "expr": "aha",
+                "arm": "up",
+                "speaking": true
+              },
+              {
+                "id": "boss",
+                "x": 0.8,
+                "z": 0.35,
+                "facing": -1,
+                "expr": "smug",
+                "arm": "fold"
+              }
             ]
           },
           {
@@ -302,10 +580,36 @@
             "focusTarget": "center",
             "dof": 13,
             "sfx": "ding",
-            "heroProp": { "kind": "barrel_stack", "x": 1.15, "z": -1.1, "yaw": 0.2, "scale": 0.85 },
+            "heroProp": {
+              "kind": "barrel_stack",
+              "x": 1.15,
+              "z": -1.1,
+              "yaw": 0.2,
+              "scale": 0.85
+            },
             "actors": [
-              { "id": "worker", "x": -0.5, "z": 0.45, "enterFrom": [-1.9, 0.7], "enterEnd": 0.35, "facing": 1, "expr": "joy", "arm": "up", "speaking": true },
-              { "id": "boss", "x": 0.75, "z": 0.25, "facing": -1, "expr": "grin", "arm": "hips" }
+              {
+                "id": "worker",
+                "x": -0.5,
+                "z": 0.45,
+                "enterFrom": [
+                  -1.9,
+                  0.7
+                ],
+                "enterEnd": 0.35,
+                "facing": 1,
+                "expr": "joy",
+                "arm": "up",
+                "speaking": true
+              },
+              {
+                "id": "boss",
+                "x": 0.75,
+                "z": 0.25,
+                "facing": -1,
+                "expr": "grin",
+                "arm": "hips"
+              }
             ]
           }
         ],
@@ -324,7 +628,13 @@
         "fps": 30,
         "mood": "warm",
         "summary": "Spencer Silver membuat lem yang terlalu lemah pada 1968. Enam tahun kemudian, rekannya Art Fry menemukan fungsi briliannya sebagai pembatas buku yang bisa dilepas.",
-        "tags": ["shorts", "sejarah", "inovasi", "animasi3d", "faktaunik"],
+        "tags": [
+          "shorts",
+          "sejarah",
+          "inovasi",
+          "animasi3d",
+          "faktaunik"
+        ],
         "sources": [
           {
             "label": "3M / Britannica — Spencer Silver & Art Fry (1968–1974)",
@@ -375,9 +685,34 @@
             "focusTarget": "chemist",
             "dof": 12,
             "sfx": "pop",
-            "heroProp": { "kind": "workbench", "x": 0.55, "z": -0.9, "yaw": -0.15, "scale": 0.88, "accentColor": "#e3b74c" },
+            "heroProp": {
+              "kind": "workbench",
+              "x": 0.55,
+              "z": -0.9,
+              "yaw": -0.15,
+              "scale": 0.88,
+              "accentColor": "#e3b74c"
+            },
             "actors": [
-              { "id": "chemist", "x": -0.5, "z": 0.5, "facing": 1, "expr": "dazed", "exprSeq": [{ "at": 0, "expr": "determined" }, { "at": 0.55, "expr": "puzzled" }], "prop": "card", "speaking": true }
+              {
+                "id": "chemist",
+                "x": -0.5,
+                "z": 0.5,
+                "facing": 1,
+                "expr": "dazed",
+                "exprSeq": [
+                  {
+                    "at": 0,
+                    "expr": "determined"
+                  },
+                  {
+                    "at": 0.55,
+                    "expr": "puzzled"
+                  }
+                ],
+                "prop": "card",
+                "speaking": true
+              }
             ]
           },
           {
@@ -390,10 +725,32 @@
             "focusTarget": "center",
             "dof": 11,
             "sfx": "whoosh",
-            "heroProp": { "kind": "board", "x": 0.0, "z": -1.1, "yaw": 0.05, "scale": 0.9, "accentColor": "#e3b74c" },
+            "heroProp": {
+              "kind": "board",
+              "x": 0.0,
+              "z": -1.1,
+              "yaw": 0.05,
+              "scale": 0.9,
+              "accentColor": "#e3b74c"
+            },
             "actors": [
-              { "id": "chemist", "x": -0.85, "z": 0.4, "facing": 1, "expr": "awkward", "arm": "shrug", "speaking": true },
-              { "id": "singer", "x": 0.85, "z": 0.35, "facing": -1, "expr": "unimpressed", "arm": "fold" }
+              {
+                "id": "chemist",
+                "x": -0.85,
+                "z": 0.4,
+                "facing": 1,
+                "expr": "awkward",
+                "arm": "shrug",
+                "speaking": true
+              },
+              {
+                "id": "singer",
+                "x": 0.85,
+                "z": 0.35,
+                "facing": -1,
+                "expr": "unimpressed",
+                "arm": "fold"
+              }
             ]
           },
           {
@@ -406,9 +763,33 @@
             "focusTarget": "singer",
             "dof": 14,
             "sfx": "chime",
-            "heroProp": { "kind": "lectern", "x": 0.75, "z": -0.55, "yaw": -0.3, "scale": 0.85 },
+            "heroProp": {
+              "kind": "lectern",
+              "x": 0.75,
+              "z": -0.55,
+              "yaw": -0.3,
+              "scale": 0.85
+            },
             "actors": [
-              { "id": "singer", "x": -0.35, "z": 0.6, "facing": 1, "expr": "annoyed", "exprSeq": [{ "at": 0, "expr": "annoyed" }, { "at": 0.58, "expr": "idea" }], "prop": "letter", "speaking": true }
+              {
+                "id": "singer",
+                "x": -0.35,
+                "z": 0.6,
+                "facing": 1,
+                "expr": "annoyed",
+                "exprSeq": [
+                  {
+                    "at": 0,
+                    "expr": "annoyed"
+                  },
+                  {
+                    "at": 0.58,
+                    "expr": "idea"
+                  }
+                ],
+                "prop": "letter",
+                "speaking": true
+              }
             ]
           },
           {
@@ -421,10 +802,33 @@
             "focusTarget": "center",
             "dof": 12,
             "sfx": "ding",
-            "heroProp": { "kind": "board", "x": 0.0, "z": -0.9, "yaw": 0.0, "scale": 0.9, "accentColor": "#f2cb3d" },
+            "heroProp": {
+              "kind": "board",
+              "x": 0.0,
+              "z": -0.9,
+              "yaw": 0.0,
+              "scale": 0.9,
+              "accentColor": "#f2cb3d"
+            },
             "actors": [
-              { "id": "chemist", "x": -0.75, "z": 0.45, "facing": 1, "expr": "delighted", "prop": "card", "arm": "up", "speaking": true },
-              { "id": "singer", "x": 0.75, "z": 0.45, "facing": -1, "expr": "grin", "prop": "card" }
+              {
+                "id": "chemist",
+                "x": -0.75,
+                "z": 0.45,
+                "facing": 1,
+                "expr": "delighted",
+                "prop": "card",
+                "arm": "up",
+                "speaking": true
+              },
+              {
+                "id": "singer",
+                "x": 0.75,
+                "z": 0.45,
+                "facing": -1,
+                "expr": "grin",
+                "prop": "card"
+              }
             ]
           }
         ],
@@ -443,7 +847,13 @@
         "fps": 30,
         "mood": "curious",
         "summary": "In 1903 French chemist Edouard Benedictus accidentally dropped a flask lined with dried cellulose nitrate—it cracked without scattering shards, leading to laminated safety glass.",
-        "tags": ["shorts", "history", "science", "animation", "invention"],
+        "tags": [
+          "shorts",
+          "history",
+          "science",
+          "animation",
+          "invention"
+        ],
         "sources": [
           {
             "label": "Encyclopaedia Britannica / Science History — Edouard Benedictus (1903)",
@@ -494,9 +904,24 @@
             "focusTarget": "edouard",
             "dof": 12,
             "sfx": "thud",
-            "heroProp": { "kind": "workbench", "x": 0.7, "z": -0.8, "yaw": -0.2, "scale": 0.85 },
+            "heroProp": {
+              "kind": "workbench",
+              "x": 0.7,
+              "z": -0.8,
+              "yaw": -0.2,
+              "scale": 0.85
+            },
             "actors": [
-              { "id": "edouard", "x": -0.55, "z": 0.45, "facing": 1, "expr": "alarmed", "lean": 11, "arm": "up", "speaking": true }
+              {
+                "id": "edouard",
+                "x": -0.55,
+                "z": 0.45,
+                "facing": 1,
+                "expr": "alarmed",
+                "lean": 11,
+                "arm": "up",
+                "speaking": true
+              }
             ]
           },
           {
@@ -509,9 +934,35 @@
             "focusTarget": "edouard",
             "dof": 14,
             "sfx": "chime",
-            "heroProp": { "kind": "crate", "x": 0.55, "z": -0.4, "yaw": 0.15, "scale": 0.72, "accentColor": "#3d7a7c" },
+            "heroProp": {
+              "kind": "crate",
+              "x": 0.55,
+              "z": -0.4,
+              "yaw": 0.15,
+              "scale": 0.72,
+              "accentColor": "#3d7a7c"
+            },
             "actors": [
-              { "id": "edouard", "x": -0.35, "z": 0.6, "facing": 1, "expr": "shock", "exprSeq": [{ "at": 0, "expr": "shock" }, { "at": 0.6, "expr": "awe" }], "prop": "magnifier", "crouch": 0.45, "speaking": true }
+              {
+                "id": "edouard",
+                "x": -0.35,
+                "z": 0.6,
+                "facing": 1,
+                "expr": "shock",
+                "exprSeq": [
+                  {
+                    "at": 0,
+                    "expr": "shock"
+                  },
+                  {
+                    "at": 0.6,
+                    "expr": "awe"
+                  }
+                ],
+                "prop": "magnifier",
+                "crouch": 0.45,
+                "speaking": true
+              }
             ]
           },
           {
@@ -524,10 +975,45 @@
             "focusTarget": "center",
             "dof": 12,
             "sfx": "footsteps",
-            "heroProp": { "kind": "board", "x": 0.0, "z": -1.0, "yaw": 0.1, "scale": 0.88 },
+            "heroProp": {
+              "kind": "board",
+              "x": 0.0,
+              "z": -1.0,
+              "yaw": 0.1,
+              "scale": 0.88
+            },
             "actors": [
-              { "id": "edouard", "x": -0.8, "z": 0.4, "facing": 1, "expr": "thinking", "exprSeq": [{ "at": 0, "expr": "thinking" }, { "at": 0.65, "expr": "aha" }], "speaking": true },
-              { "id": "assistant", "x": 0.85, "z": 0.45, "enterFrom": [2.2, 0.7], "enterEnd": 0.3, "facing": -1, "expr": "sheepish", "prop": "newspaper" }
+              {
+                "id": "edouard",
+                "x": -0.8,
+                "z": 0.4,
+                "facing": 1,
+                "expr": "thinking",
+                "exprSeq": [
+                  {
+                    "at": 0,
+                    "expr": "thinking"
+                  },
+                  {
+                    "at": 0.65,
+                    "expr": "aha"
+                  }
+                ],
+                "speaking": true
+              },
+              {
+                "id": "assistant",
+                "x": 0.85,
+                "z": 0.45,
+                "enterFrom": [
+                  2.2,
+                  0.7
+                ],
+                "enterEnd": 0.3,
+                "facing": -1,
+                "expr": "sheepish",
+                "prop": "newspaper"
+              }
             ]
           },
           {
@@ -540,10 +1026,32 @@
             "focusTarget": "center",
             "dof": 13,
             "sfx": "ding",
-            "heroProp": { "kind": "signpost", "x": 1.3, "z": -1.0, "yaw": -0.2, "scale": 0.88, "accentColor": "#3d5a80" },
+            "heroProp": {
+              "kind": "signpost",
+              "x": 1.3,
+              "z": -1.0,
+              "yaw": -0.2,
+              "scale": 0.88,
+              "accentColor": "#3d5a80"
+            },
             "actors": [
-              { "id": "edouard", "x": -0.5, "z": 0.45, "facing": 1, "expr": "smug_content", "arm": "hips", "speaking": true },
-              { "id": "assistant", "x": 0.85, "z": 0.3, "facing": -1, "expr": "grin", "arm": "up" }
+              {
+                "id": "edouard",
+                "x": -0.5,
+                "z": 0.45,
+                "facing": 1,
+                "expr": "smug_content",
+                "arm": "hips",
+                "speaking": true
+              },
+              {
+                "id": "assistant",
+                "x": 0.85,
+                "z": 0.3,
+                "facing": -1,
+                "expr": "grin",
+                "arm": "up"
+              }
             ]
           }
         ],
@@ -562,7 +1070,14 @@
         "fps": 30,
         "mood": "tense",
         "summary": "Pada 1831 di Broughton, Inggris, pasukan yang berbaris seirama membuat jembatan gantung berayun kuat hingga salah satu baut utamanya patah.",
-        "tags": ["shorts", "sejarah", "fisika", "animasi3d", "faktaunik", "jembatan"],
+        "tags": [
+          "shorts",
+          "sejarah",
+          "fisika",
+          "animasi3d",
+          "faktaunik",
+          "jembatan"
+        ],
         "sources": [
           {
             "label": "Broughton Suspension Bridge collapse (12 April 1831)",
@@ -616,10 +1131,32 @@
             "focusTarget": "center",
             "dof": 12,
             "sfx": "footsteps",
-            "heroProp": { "kind": "bell", "x": 1.55, "z": -1.5, "yaw": -0.25, "scale": 0.8 },
+            "heroProp": {
+              "kind": "bell",
+              "x": 1.55,
+              "z": -1.5,
+              "yaw": -0.25,
+              "scale": 0.8
+            },
             "actors": [
-              { "id": "officer", "x": -0.75, "z": 0.45, "facing": 1, "mode": "march", "expr": "stern", "arm": "point", "speaking": true },
-              { "id": "soldier", "x": 0.75, "z": 0.2, "facing": 1, "mode": "march", "expr": "determined" }
+              {
+                "id": "officer",
+                "x": -0.75,
+                "z": 0.45,
+                "facing": 1,
+                "mode": "march",
+                "expr": "stern",
+                "arm": "point",
+                "speaking": true
+              },
+              {
+                "id": "soldier",
+                "x": 0.75,
+                "z": 0.2,
+                "facing": 1,
+                "mode": "march",
+                "expr": "determined"
+              }
             ]
           },
           {
@@ -633,8 +1170,24 @@
             "dof": 13,
             "sfx": "thud",
             "actors": [
-              { "id": "officer", "x": -0.85, "z": 0.3, "facing": 1, "expr": "alarmed", "lean": -10, "speaking": true },
-              { "id": "soldier", "x": 0.65, "z": 0.45, "facing": -1, "expr": "shock", "lean": 12, "arm": "up" }
+              {
+                "id": "officer",
+                "x": -0.85,
+                "z": 0.3,
+                "facing": 1,
+                "expr": "alarmed",
+                "lean": -10,
+                "speaking": true
+              },
+              {
+                "id": "soldier",
+                "x": 0.65,
+                "z": 0.45,
+                "facing": -1,
+                "expr": "shock",
+                "lean": 12,
+                "arm": "up"
+              }
             ]
           },
           {
@@ -647,9 +1200,24 @@
             "focusTarget": "prop",
             "dof": 14,
             "sfx": "whoosh",
-            "heroProp": { "kind": "bridge_model", "x": 0.25, "z": -0.15, "yaw": 0.18, "scale": 0.95, "accentColor": "#b94a3e" },
+            "heroProp": {
+              "kind": "bridge_model",
+              "x": 0.25,
+              "z": -0.15,
+              "yaw": 0.18,
+              "scale": 0.95,
+              "accentColor": "#b94a3e"
+            },
             "actors": [
-              { "id": "officer", "x": -1.05, "z": 0.2, "facing": 1, "expr": "thinking", "arm": "point", "speaking": true }
+              {
+                "id": "officer",
+                "x": -1.05,
+                "z": 0.2,
+                "facing": 1,
+                "expr": "thinking",
+                "arm": "point",
+                "speaking": true
+              }
             ]
           },
           {
@@ -662,10 +1230,36 @@
             "focusTarget": "center",
             "dof": 12,
             "sfx": "chime",
-            "heroProp": { "kind": "signpost", "x": 1.25, "z": -1.0, "yaw": -0.25, "scale": 0.9, "accentColor": "#b94a3e" },
+            "heroProp": {
+              "kind": "signpost",
+              "x": 1.25,
+              "z": -1.0,
+              "yaw": -0.25,
+              "scale": 0.9,
+              "accentColor": "#b94a3e"
+            },
             "actors": [
-              { "id": "officer", "x": -0.75, "z": 0.45, "facing": 1, "expr": "relief", "arm": "hips", "speaking": true },
-              { "id": "soldier", "x": 0.75, "z": 0.45, "enterFrom": [2.0, 0.8], "enterEnd": 0.4, "facing": -1, "expr": "smile_closed" }
+              {
+                "id": "officer",
+                "x": -0.75,
+                "z": 0.45,
+                "facing": 1,
+                "expr": "relief",
+                "arm": "hips",
+                "speaking": true
+              },
+              {
+                "id": "soldier",
+                "x": 0.75,
+                "z": 0.45,
+                "enterFrom": [
+                  2.0,
+                  0.8
+                ],
+                "enterEnd": 0.4,
+                "facing": -1,
+                "expr": "smile_closed"
+              }
             ]
           }
         ],
