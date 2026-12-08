@@ -356,7 +356,7 @@
     },
     {
       "id": "t02-tutup-gorong-bulat",
-      "status": "pending",
+      "status": "done",
       "language": "id",
       "topic": "Mengapa tutup gorong-gorong jalan hampir selalu berbentuk bulat dan bukan persegi",
       "prebuilt": {
@@ -614,7 +614,9 @@
           }
         ],
         "words": []
-      }
+      },
+      "last_run": "2026-12-09T06:36:28",
+      "last_output_dir": "run_20261209_055101"
     },
     {
       "id": "t03-lem-gagal-post-it",
