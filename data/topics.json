@@ -620,7 +620,7 @@
     },
     {
       "id": "t03-lem-gagal-post-it",
-      "status": "pending",
+      "status": "done",
       "language": "id",
       "topic": "Lem gagal yang terlalu lemah di tahun 1968 hingga berubah menjadi catatan tempel paling terkenal di dunia",
       "prebuilt": {
@@ -835,7 +835,9 @@
           }
         ],
         "words": []
-      }
+      },
+      "last_run": "2026-12-10T07:11:45",
+      "last_output_dir": "run_20261210_060119"
     },
     {
       "id": "t04-safety-glass-1903",
