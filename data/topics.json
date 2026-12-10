@@ -841,7 +841,7 @@
     },
     {
       "id": "t04-safety-glass-1903",
-      "status": "pending",
+      "status": "done",
       "language": "en",
       "topic": "The dropped glass flask in 1903 that shattered into a spiderweb and inspired laminated car windshields",
       "prebuilt": {
@@ -1060,7 +1060,9 @@
           }
         ],
         "words": []
-      }
+      },
+      "last_run": "2026-12-11T06:47:30",
+      "last_output_dir": "run_20261211_060609"
     },
     {
       "id": "t05-jembatan-langkah-prajurit",
