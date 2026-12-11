@@ -1066,7 +1066,7 @@
     },
     {
       "id": "t05-jembatan-langkah-prajurit",
-      "status": "pending",
+      "status": "done",
       "language": "id",
       "topic": "Mengapa tentara dilarang berbaris serempak saat menyeberangi jembatan sejak tahun 1831",
       "prebuilt": {
@@ -1270,7 +1270,9 @@
           }
         ],
         "words": []
-      }
+      },
+      "last_run": "2026-12-12T06:39:35",
+      "last_output_dir": "run_20261212_055850"
     },
     {
       "id": "t06-velcro-1941",
